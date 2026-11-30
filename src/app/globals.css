@@ -125,20 +125,77 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: clip; }
 
-/* Section label: a small sentence-case sticker, not an all-caps eyebrow */
+/* Section label: plain italic serif in the accent, no box */
 .sticker {
-  @apply inline-flex items-center gap-2 rounded-full bg-surface-paper/80 px-3.5 py-1.5 text-sm font-semibold text-accent;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 18%, transparent);
+  @apply font-display text-lg italic text-accent;
 }
-.sticker::before {
-  content: "";
-  @apply h-2 w-2 rounded-full;
-  background: var(--sticker-dot, var(--blush-deep));
+.on-dark .sticker { @apply text-accent-soft; }
+
+/* Language: <T> renders every language; only the active one shows */
+[data-l] { display: none; }
+html[data-lang="en"] [data-l="en"],
+html[data-lang="ms"] [data-l="ms"],
+html[data-lang="zh"] [data-l="zh"] { display: contents; }
+html[data-lang="zh"] body { font-family: var(--font-manrope), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+html[data-lang="zh"] .font-display { font-family: var(--font-fraunces), "Songti SC", "STSong", "Noto Serif SC", serif; }
+
+html[data-lang="en"] .lang-note { display: none; }
+
+/* Scalloped top edge, like a stamp or postcard: bites show the section above */
+.scallop {
+  --r: 0.75rem;
+  position: relative;
+  margin-top: calc(var(--r) * -1);
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent var(--r), #000 calc(var(--r) + 0.5px)) top / calc(var(--r) * 3) calc(var(--r) * 2) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--r) * 2) / 100% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 50% 0, transparent var(--r), #000 calc(var(--r) + 0.5px)) top / calc(var(--r) * 3) calc(var(--r) * 2) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--r) * 2) / 100% 100% no-repeat;
 }
-.on-dark .sticker {
-  @apply bg-on-dark/10 text-accent-soft;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent-soft) 30%, transparent);
+
+/* Passport stamp */
+.stamp {
+  @apply relative grid aspect-square w-[6.4rem] place-content-center rounded-full p-2.5 text-center sm:w-[9rem] sm:p-4;
+  border: 2px dashed currentColor;
+  box-shadow: inset 0 0 0 5px var(--stamp-bg), inset 0 0 0 6.5px currentColor;
+  background: var(--stamp-bg);
+  transform: rotate(var(--tilt, -6deg));
+  transition: transform 450ms var(--ease-entrance);
 }
+.stamp:hover { transform: rotate(0deg) scale(1.04); }
+
+/* Washi-tape ribbon with slowly moving words */
+.ribbon { overflow: hidden; }
+.ribbon-track { display: flex; width: max-content; animation: ribbon 42s linear infinite; }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+
+/* Custom cursor: a berry sparkle with a soft pastel ring */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor :is(input, textarea) { cursor: text !important; }
+.cursor-layer { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity 200ms; }
+html.has-cursor[data-cursor-on] .cursor-layer { opacity: 1; }
+.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; will-change: transform; }
+.cursor-dot {
+  width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  transition: opacity 200ms;
+}
+.cursor-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+.cursor-ring > i {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  border-radius: 999px;
+  border: 1.5px solid var(--blush-deep);
+  background: color-mix(in oklab, var(--blush) 35%, transparent);
+  transition: transform 300ms var(--ease-entrance), background-color 300ms, border-color 300ms;
+}
+.cursor-ring svg { width: 18px; height: 18px; color: var(--foreground); opacity: 0; transition: opacity 200ms; }
+.cursor-ring[data-mode="link"] > i { transform: scale(1.5); background: color-mix(in oklab, var(--blush-deep) 45%, transparent); border-color: transparent; }
+.cursor-ring[data-mode="view"] > i { transform: scale(1.9); background: var(--surface-paper); border-color: var(--lilac-deep); }
+.cursor-ring[data-mode="view"] svg { opacity: 1; transform: scale(0.55); }
+.cursor-dot[data-mode="view"], .cursor-dot[data-mode="text"], .cursor-ring[data-mode="text"] { opacity: 0; }
+.cursor-ring.is-down > i { transform: scale(0.8); }
 
 /* Two-tone pastel washes: each section has its own pair, so the page never goes flat */
 .wash-hero {
@@ -200,7 +257,7 @@ html.lenis, html.lenis body { height: auto; }
   margin-top: 4rem;
   margin-bottom: 1.25rem;
 }
-.prose-case > h2:first-child { margin-top: 0; }
+.prose-case > h2:first-child, .prose-case > .lang-note + h2 { margin-top: 0; }
 .prose-case h2::after { content: "."; color: var(--accent); }
 .prose-case h3 { @apply font-display text-xl; margin-top: 2.5rem; }
 .prose-case p { @apply text-muted; }
@@ -223,5 +280,9 @@ dialog::backdrop { background: color-mix(in oklab, var(--surface-dark) 72%, tran
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .ribbon-track { animation: none; }
   .snapshot { transform: none; }
 }
+
+/* Music button bars */
+@keyframes eq { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1); } }

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { current } from "@/content/site";
+import { T } from "@/lib/i18n";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
@@ -14,7 +15,7 @@ export function CurrentProject() {
   const go = (d: number) => setIndex((i) => (i + d + slides.length) % slides.length);
 
   return (
-    <section id="projects" aria-labelledby="current-title" className="wash-sky grain py-24 lg:py-32">
+    <section id="projects" aria-labelledby="current-title" className="wash-sky grain relative pt-28 pb-24 lg:pt-36 lg:pb-32">
       <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-16">
         <div className="lg:col-span-7">
           <div
@@ -27,7 +28,7 @@ export function CurrentProject() {
             }}
             className="rounded-[2rem] bg-surface-paper p-3 shadow-snap"
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-sky">
+            <div data-cursor="view" className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-sky">
               {slides.map((s, i) => (
                 <div
                   key={s.photo}
@@ -40,9 +41,9 @@ export function CurrentProject() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-4 pb-1">
               <p aria-live="polite" className="font-display text-lg italic">
-                {slide.caption}
+                <T v={slide.caption} />
                 <span className="ml-3 font-sans text-sm not-italic text-muted">
-                  {index + 1} of {slides.length}
+                  {index + 1} / {slides.length}
                 </span>
               </p>
               <div className="flex gap-2">
@@ -60,7 +61,7 @@ export function CurrentProject() {
                   <button
                     type="button"
                     onClick={() => setIndex(i)}
-                    aria-label={`Show photo ${i + 1}: ${s.caption}`}
+                    aria-label={`Show photo ${i + 1}: ${s.caption.en}`}
                     aria-current={i === index}
                     className={`relative block aspect-square w-full overflow-hidden rounded-xl ring-2 transition ${i === index ? "ring-accent" : "ring-transparent opacity-70 hover:opacity-100"}`}
                   >
@@ -74,15 +75,19 @@ export function CurrentProject() {
 
         <div className="lg:col-span-5">
           <Reveal>
-            <p className="sticker" style={{ "--sticker-dot": "var(--sky-deep)" } as React.CSSProperties}>{current.label}</p>
+            <p className="sticker">
+              <T v={current.label} />
+            </p>
           </Reveal>
-          <h2 id="current-title" className="mt-5 font-display text-display tracking-[-0.03em]">
-            <SplitText text={current.title} trail={<span className="text-accent">.</span>} />
+          <h2 id="current-title" className="mt-3 font-display text-display tracking-[-0.03em]">
+            <T v={current.title} render={(s) => <SplitText text={s} trail={<span className="text-accent">.</span>} />} />
           </h2>
           <div className="mt-6 space-y-4 text-body text-muted">
             {current.paragraphs.map((p, i) => (
               <Reveal key={i} delay={0.1 + i * 0.05}>
-                <p>{p}</p>
+                <p>
+                  <T v={p} />
+                </p>
               </Reveal>
             ))}
           </div>
@@ -91,7 +96,7 @@ export function CurrentProject() {
               href={current.cta.href}
               className="mt-8 inline-flex rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background transition-colors duration-200 ease-entrance hover:bg-accent"
             >
-              {current.cta.label}
+              <T v={current.cta.label} />
             </Link>
           </Reveal>
         </div>

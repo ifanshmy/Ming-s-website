@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/content/site";
+import { site, ui } from "@/content/site";
+import { T } from "@/lib/i18n";
+import { LangSwitch, SoundToggle } from "@/components/Controls";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -37,19 +39,23 @@ export function Nav() {
           <span className="not-italic text-accent">.</span>
         </Link>
 
-        <ul className="hidden items-center gap-8 text-sm font-semibold md:flex">
+        <ul className="hidden items-center gap-7 text-sm font-semibold lg:flex">
           {site.nav.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-[250ms] after:ease-plate hover:text-accent hover:after:scale-x-100">
-                {item.label}
+                <T v={item.label} />
               </Link>
             </li>
           ))}
         </ul>
 
-        <button type="button" onClick={openMenu} className="rounded-full border border-foreground/20 px-4 py-2 text-sm font-semibold md:hidden" aria-haspopup="dialog">
-          Menu
-        </button>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LangSwitch />
+          <SoundToggle />
+          <button type="button" onClick={openMenu} className="rounded-full px-3 py-2 text-sm font-semibold ring-1 ring-inset ring-border-muted lg:hidden" aria-haspopup="dialog">
+            <T v={ui.menu} />
+          </button>
+        </div>
       </nav>
 
       <dialog
@@ -65,19 +71,19 @@ export function Nav() {
               <span className="not-italic text-accent">.</span>
             </span>
             <button type="button" onClick={closeMenu} autoFocus className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background">
-              Close
+              <T v={ui.close} />
             </button>
           </div>
           <ul className="mt-10 grid gap-2">
             {site.nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} onClick={closeMenu} className="font-display text-5xl italic tracking-tight hover:text-accent">
-                  {item.label}
+                  <T v={item.label} />
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-auto font-display text-lg italic text-muted">“{site.quote}”</p>
+          <p className="mt-auto font-display text-lg italic text-muted">“<T v={site.quote} />”</p>
         </div>
       </dialog>
     </header>

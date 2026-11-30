@@ -4,6 +4,8 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
+import { Cursor } from "@/components/Cursor";
+import { langBootScript } from "@/lib/i18n";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -39,7 +41,10 @@ const personLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en" data-lang="en" suppressHydrationWarning className={`${fraunces.variable} ${manrope.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: langBootScript }} />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }} />
         <SmoothScroll>
@@ -47,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
         </SmoothScroll>
+        <Cursor />
       </body>
     </html>
   );

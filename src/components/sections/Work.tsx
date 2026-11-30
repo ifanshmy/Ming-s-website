@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { projects, work } from "@/content/site";
+import { T } from "@/lib/i18n";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
@@ -10,26 +11,34 @@ const tintBg = { sky: "bg-sky", mint: "bg-mint", butter: "bg-butter", lilac: "bg
 export function Work() {
   const course = projects.slice(1);
   return (
-    <section id="work" aria-labelledby="work-title" className="bg-background py-24 lg:py-32">
+    <section id="work" aria-labelledby="work-title" className="scallop bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Reveal>
-              <p className="sticker" style={{ "--sticker-dot": "var(--butter-deep)" } as React.CSSProperties}>{work.label}</p>
+              <p className="sticker">
+                <T v={work.label} />
+              </p>
             </Reveal>
-            <h2 id="work-title" className="mt-5 font-display text-display tracking-[-0.03em]">
-              <SplitText text={work.title} trail={<span className="text-accent">.</span>} />
+            <h2 id="work-title" className="mt-3 font-display text-display tracking-[-0.03em]">
+              <T v={work.title} render={(s) => <SplitText text={s} trail={<span className="text-accent">.</span>} />} />
             </h2>
           </div>
           <Reveal delay={0.2}>
-            <p className="max-w-[24rem] text-body text-muted">{work.intro}</p>
+            <p className="max-w-[24rem] text-body text-muted">
+              <T v={work.intro} />
+            </p>
           </Reveal>
         </div>
 
         <ul className="mt-14 grid gap-6 md:grid-cols-3">
           {course.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 0.08}>
-              <Link href={`/work/${p.slug}/`} className={`group flex h-full flex-col rounded-[2rem] p-3 transition-transform duration-300 ease-entrance hover:-translate-y-1 ${tintBg[p.tint]}`}>
+              <Link
+                href={`/work/${p.slug}/`}
+                data-cursor="view"
+                className={`group flex h-full flex-col rounded-[2rem] p-3 transition-transform duration-300 ease-entrance hover:-translate-y-1 ${tintBg[p.tint]}`}
+              >
                 <div className={`relative aspect-[4/3] overflow-hidden rounded-[1.5rem] ${p.coverFit === "contain" ? "bg-surface-paper" : ""}`}>
                   <Photo
                     name={p.cover}
@@ -40,12 +49,16 @@ export function Work() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col px-3 pt-6 pb-4">
-                  <p className="text-sm font-semibold text-accent">{p.kicker}</p>
+                  <p className="text-sm font-semibold text-accent">
+                    <T v={p.kicker} />
+                  </p>
                   <h3 className="mt-2 font-display text-2xl tracking-[-0.02em]">{p.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{p.summary}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    <T v={p.summary} />
+                  </p>
                   <p className="mt-auto pt-6">
                     <span className="inline-flex rounded-full bg-surface-paper/80 px-3 py-1.5 text-xs font-semibold">
-                      {p.metrics[0].label}: {p.metrics[0].value}
+                      <T v={p.metrics[0].label} />: <T v={p.metrics[0].value} />
                     </span>
                   </p>
                 </div>

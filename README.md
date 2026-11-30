@@ -6,8 +6,9 @@ A pastel travel-journal redesign ("Moment Made Mine") of her Wix site, built as 
 - **Stack:** Next.js 16 (App Router, static export) · TypeScript · Tailwind CSS 4 · MDX · Lenis + GSAP ScrollTrigger + Motion
 - **Signature moment:** pastel contour lines behind the hero that swell toward the cursor (2D canvas, paused off-screen, frozen for reduced motion)
 - **Pages** (mirroring the original Wix site, with every photo in its original section):
-  home (hero, our projects slideshow, about, course projects, my thoughts, through my eyes, contact),
-  `/highlights/`, the Things Sentral projects page `/work/snapwatt/`, 3 course-project pages, a journal post, 404
+  home (hero, our projects slideshow, about, highlights, course projects, my thoughts, through my eyes, contact),
+  the Things Sentral projects page `/work/snapwatt/`, 3 course-project pages, a journal post, 404
+- **Extras:** EN / BM / 中文 switch (strings in `src/content/site.ts`, rendered by `<T>` in `src/lib/i18n.tsx`), generated ambient music with an on/off button (`src/lib/ambient.ts`), custom sparkle + camera cursor (`src/components/Cursor.tsx`)
 
 ## Edit the content
 

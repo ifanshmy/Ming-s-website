@@ -5,7 +5,6 @@ import { journal, projects } from "../src/content/site";
 const widths = [375, 768, 1024, 1280, 1440, 1920];
 const routes = [
   "/",
-  "/highlights/",
   ...projects.map((p) => `/work/${p.slug}/`),
   ...journal.posts.map((p) => `/journal/${p.slug}/`),
   "/this-page-does-not-exist/",
@@ -75,7 +74,31 @@ test("lens lightbox opens, steps and closes", async ({ page }) => {
 test("our projects slideshow steps through photos", async ({ page }) => {
   await page.goto("/");
   const carousel = page.getByRole("group", { name: "Smart plug photos" });
-  await expect(carousel.getByText("1 of 6")).toBeVisible();
+  await expect(carousel.getByText("1 / 6")).toBeVisible();
   await carousel.getByRole("button", { name: "Next photo" }).click();
-  await expect(carousel.getByText("2 of 6")).toBeVisible();
+  await expect(carousel.getByText("2 / 6")).toBeVisible();
+});
+
+test("language switch shows BM and Chinese, and remembers the choice", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Hey, I'm Ming Hui").first()).toBeVisible();
+  await page.getByRole("button", { name: "Bahasa Melayu" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ms");
+  await expect(page.getByRole("link", { name: "Lihat hasil kerja saya" })).toBeVisible();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-lang", "ms");
+  await page.getByRole("button", { name: "中文" }).click();
+  await expect(page.getByRole("link", { name: "查看我的作品" })).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("link", { name: "See my work" })).toBeVisible();
+});
+
+test("music button toggles", async ({ page }) => {
+  await page.goto("/");
+  const btn = page.getByRole("button", { name: "Background music" });
+  await expect(btn).toHaveAttribute("aria-pressed", "false");
+  await btn.click();
+  await expect(btn).toHaveAttribute("aria-pressed", "true");
+  await btn.click();
+  await expect(btn).toHaveAttribute("aria-pressed", "false");
 });

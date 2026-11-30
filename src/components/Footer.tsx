@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { T } from "@/lib/i18n";
 
 export function Footer() {
   return (
@@ -12,15 +13,25 @@ export function Footer() {
         <div className="mt-10 flex flex-wrap items-end justify-between gap-8 border-t border-foreground/10 pt-8 text-sm">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
             {site.nav.map((n) => (
-              <li key={n.href}><Link href={n.href} className="hover:text-accent">{n.label}</Link></li>
+              <li key={n.href}>
+                <Link href={n.href} className="hover:text-accent">
+                  <T v={n.label} />
+                </Link>
+              </li>
             ))}
           </ul>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {site.socials.map((s) => (
-              <li key={s.label}><a href={s.href} target="_blank" rel="noreferrer" className="hover:text-accent">{s.label}</a></li>
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer" className="hover:text-accent">
+                  {s.label}
+                </a>
+              </li>
             ))}
           </ul>
-          <p className="w-full text-muted sm:w-auto">© {new Date().getFullYear()} {site.name}. “{site.quote}”</p>
+          <p className="w-full text-muted sm:w-auto">
+            © {new Date().getFullYear()} {site.name}. “<T v={site.quote} />”
+          </p>
         </div>
       </div>
     </footer>

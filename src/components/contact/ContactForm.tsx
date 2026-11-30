@@ -1,15 +1,18 @@
 "use client";
 import { useState } from "react";
-import { site } from "@/content/site";
+import { contact, site } from "@/content/site";
+import { T, type L } from "@/lib/i18n";
 
-type Status = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+const f = contact.form;
+
+type Status = { kind: "idle" | "sending" | "sent" | "error"; message?: L };
+type Errors = Partial<Record<"name" | "email" | "message", L>>;
 
 const validate = (data: FormData): Errors => {
   const e: Errors = {};
-  if (!String(data.get("name") ?? "").trim()) e.name = "Please add your name.";
-  if (!/^\S+@\S+\.\S+$/.test(String(data.get("email") ?? "").trim())) e.email = "Please add a valid email address.";
-  if (String(data.get("message") ?? "").trim().length < 10) e.message = "A message of at least 10 characters, please.";
+  if (!String(data.get("name") ?? "").trim()) e.name = f.errName;
+  if (!/^\S+@\S+\.\S+$/.test(String(data.get("email") ?? "").trim())) e.email = f.errEmail;
+  if (String(data.get("message") ?? "").trim().length < 10) e.message = f.errMessage;
   return e;
 };
 
@@ -40,9 +43,9 @@ export function ContactForm() {
       });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      setStatus({ kind: "sent", message: "Thank you! Your message is on its way. I'll reply soon." });
+      setStatus({ kind: "sent", message: f.sent });
     } catch {
-      setStatus({ kind: "error", message: "Sorry, that didn't send. Please email me directly instead." });
+      setStatus({ kind: "error", message: f.failed });
     }
   }
 
@@ -51,7 +54,7 @@ export function ContactForm() {
   const err = (k: keyof Errors) =>
     errors[k] ? (
       <span id={`${k}-error`} className="mt-2 block text-sm text-accent-soft">
-        {errors[k]}
+        <T v={errors[k]!} />
       </span>
     ) : null;
 
@@ -65,18 +68,18 @@ export function ContactForm() {
       </p>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-sm font-semibold">
-          Name
+          <T v={f.name} />
           <input name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} />
           {err("name")}
         </label>
         <label className="block text-sm font-semibold">
-          Email
+          <T v={f.email} />
           <input name="email" type="email" autoComplete="email" className={field} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} />
           {err("email")}
         </label>
       </div>
       <label className="block text-sm font-semibold">
-        Message
+        <T v={f.message} />
         <textarea name="message" rows={5} className={field} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
         {err("message")}
       </label>
@@ -87,14 +90,14 @@ export function ContactForm() {
           className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-accent-soft px-7 py-4 text-sm font-semibold text-foreground disabled:opacity-60"
         >
           <span className="absolute inset-0 origin-left scale-x-0 bg-on-dark transition-transform duration-[250ms] ease-plate group-hover:scale-x-100" aria-hidden />
-          <span className="relative">{status.kind === "sending" ? "Sending…" : "Send message"}</span>
+          <span className="relative"><T v={status.kind === "sending" ? f.sending : f.send} /></span>
         </button>
         <p className="text-sm text-on-dark-muted">
-          or email <a href={`mailto:${site.email}`} className="text-on-dark underline decoration-accent-soft underline-offset-4">{site.email}</a>
+          <T v={f.orEmail} /> <a href={`mailto:${site.email}`} className="text-on-dark underline decoration-accent-soft underline-offset-4">{site.email}</a>
         </p>
       </div>
       <p role="status" aria-live="polite" className={status.kind === "error" ? "text-accent-soft" : "text-on-dark"}>
-        {status.message}
+        {status.message && <T v={status.message} />}
       </p>
     </form>
   );

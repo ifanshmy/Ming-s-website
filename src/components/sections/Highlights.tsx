@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 import { highlights } from "@/content/site";
+import { T } from "@/lib/i18n";
 import { Photo } from "@/components/Photo";
 import { SplitText } from "@/components/motion/SplitText";
 
@@ -45,19 +46,22 @@ export function Highlights() {
   return (
     <section
       ref={section}
-      id="highlights"
       aria-labelledby="highlights-title"
       className="on-dark relative overflow-x-clip bg-surface-dark py-24 text-on-dark lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-20"
     >
       <div className="mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="sticker">{highlights.items.length} moments</p>
-            <h2 id="highlights-title" className="mt-5 font-display text-display tracking-[-0.03em]">
-              <SplitText text={highlights.stripTitle} trail={<span className="text-accent-soft">.</span>} />
+            <p className="sticker">
+              <T v={highlights.count} />
+            </p>
+            <h2 id="highlights-title" className="mt-3 font-display text-display tracking-[-0.03em]">
+              <T v={highlights.stripTitle} render={(s) => <SplitText text={s} trail={<span className="text-accent-soft">.</span>} />} />
             </h2>
           </div>
-          <p className="max-w-[22rem] text-body text-on-dark-muted">Scroll sideways through the gallery, or keep scrolling down.</p>
+          <p className="max-w-[22rem] text-body text-on-dark-muted">
+            <T v={highlights.stripHint} />
+          </p>
         </div>
       </div>
 
@@ -69,7 +73,7 @@ export function Highlights() {
         aria-label="Competition and programme highlights"
       >
         {highlights.items.map((h, i) => (
-          <li key={h.photo} className={`group w-[78vw] shrink-0 snap-start sm:w-[22rem] ${i % 2 ? "lg:mt-16" : ""}`}>
+          <li key={h.photo} data-cursor="view" className={`group w-[78vw] shrink-0 snap-start sm:w-[22rem] ${i % 2 ? "lg:mt-16" : ""}`}>
             <figure>
               <div className={`relative overflow-hidden ${i % 3 === 0 ? "arch aspect-[3/4]" : "aspect-[4/5] rounded-[1.5rem]"}`}>
                 <Photo
@@ -81,8 +85,12 @@ export function Highlights() {
                 />
               </div>
               <figcaption className="mt-5">
-                <span className="block font-display text-2xl italic">{h.title}</span>
-                <span className="mt-1 block text-sm text-on-dark-muted">{h.meta}</span>
+                <span className="block font-display text-2xl italic">
+                  <T v={h.title} />
+                </span>
+                <span className="mt-1 block text-sm text-on-dark-muted">
+                  <T v={h.meta} />
+                </span>
               </figcaption>
             </figure>
           </li>

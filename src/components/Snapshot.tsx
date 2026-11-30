@@ -25,6 +25,7 @@ type Props = {
 export function Snapshot({ name, sizes, tilt = -2, tape = "butter", aspect, caption, priority, alt, imgClassName = "", className = "" }: Props) {
   return (
     <figure
+      data-cursor="view"
       className={`snapshot ${className}`}
       style={{ "--tilt": `${tilt}deg`, "--tape": `var(--${tape}-deep)` } as React.CSSProperties}
     >

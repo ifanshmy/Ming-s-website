@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "@/content/site";
+import { projects, ui } from "@/content/site";
+import { T } from "@/lib/i18n";
 import { caseStudies } from "@/content/work";
 import { Photo } from "@/components/Photo";
 import { photos } from "@/content/photos";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return {
     title: p.title,
-    description: p.summary,
+    description: p.summary.en,
     alternates: { canonical: `/work/${p.slug}/` },
     openGraph: { images: [`/photos/${p.cover}-1600.webp`] },
   };
@@ -58,7 +59,7 @@ export default async function CaseStudy({ params }: Props) {
               href={p.slug === "snapwatt" ? "/#projects" : "/#work"}
               className="flex w-fit text-sm font-semibold text-muted hover:text-accent"
             >
-              ← Back to home
+              <T v={ui.backHome} />
             </Link>
             <p
               className="sticker mt-10"
@@ -68,7 +69,7 @@ export default async function CaseStudy({ params }: Props) {
                 } as React.CSSProperties
               }
             >
-              {p.kicker}, {p.year}
+              <T v={p.kicker} />, {p.year}
             </p>
           </Reveal>
           <h1 className="mt-5 max-w-[56rem] font-display text-display tracking-[-0.03em]">
@@ -79,7 +80,7 @@ export default async function CaseStudy({ params }: Props) {
           </h1>
           <Reveal delay={0.2}>
             <p className="mt-8 max-w-[42rem] text-lead text-muted">
-              {p.summary}
+              <T v={p.summary} />
             </p>
           </Reveal>
         </header>
@@ -115,27 +116,29 @@ export default async function CaseStudy({ params }: Props) {
               className={`grid grid-cols-2 gap-x-6 gap-y-5 rounded-[1.5rem] p-6 ${tintBg[p.tint]} sm:grid-cols-3 lg:sticky lg:top-28 lg:grid-cols-1`}
             >
               <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-                <dt className="text-sm font-semibold text-accent">My role</dt>
+                <dt className="text-sm font-semibold text-accent">
+                  <T v={ui.myRole} />
+                </dt>
                 <dd className="mt-2 text-sm font-semibold leading-snug">
-                  {p.role}
+                  <T v={p.role} />
                 </dd>
               </div>
               {p.metrics.map((m) => (
                 <div
-                  key={m.label}
+                  key={m.label.en}
                   className="flex flex-col-reverse border-t border-foreground/10 pt-5"
                 >
                   <dt className="mt-1 text-xs leading-snug text-muted">
-                    {m.label}
+                    <T v={m.label} />
                   </dt>
                   <dd className="font-display text-3xl tracking-[-0.05em]">
-                    {m.value}
+                    <T v={m.value} />
                   </dd>
                 </div>
               ))}
               <div className="col-span-2 border-t border-foreground/10 pt-5 sm:col-span-3 lg:col-span-1">
                 <dt className="text-sm font-semibold text-accent">
-                  Built with
+                  <T v={ui.builtWith} />
                 </dt>
                 <dd className="mt-3 flex flex-wrap gap-2">
                   {p.tags.map((t) => (
@@ -152,6 +155,9 @@ export default async function CaseStudy({ params }: Props) {
           </aside>
 
           <div className="prose-case lg:col-span-9 lg:pl-8">
+            <p className="lang-note !mt-0 mb-6 text-sm italic text-muted">
+              <T v={ui.englishOnly} />
+            </p>
             <Body />
           </div>
         </div>
@@ -163,7 +169,9 @@ export default async function CaseStudy({ params }: Props) {
           className="group mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 py-16 sm:px-8 lg:px-16 lg:py-24"
         >
           <span>
-            <span className="sticker">Next project</span>
+            <span className="sticker">
+              <T v={ui.nextProject} />
+            </span>
             <span className="mt-4 block font-display text-display italic tracking-[-0.03em] transition-colors duration-150 ease-entrance group-hover:text-accent">
               {next.title}
             </span>

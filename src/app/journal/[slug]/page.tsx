@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { journal, site } from "@/content/site";
+import { journal, site, ui } from "@/content/site";
+import { T } from "@/lib/i18n";
 import { posts } from "@/content/journal";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/motion/Reveal";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return {
     title: p.title,
-    description: p.excerpt,
+    description: p.excerpt.en,
     alternates: { canonical: `/journal/${p.slug}/` },
     openGraph: { type: "article", images: [`/photos/${p.cover}-1600.webp`] },
   };
@@ -37,9 +38,12 @@ export default async function Post({ params }: Props) {
     <article>
       <header className="mx-auto max-w-[56rem] px-5 pt-32 pb-12 text-center sm:px-8 lg:pt-44">
         <Reveal>
-          <Link href="/#journal" className="text-sm font-semibold text-muted hover:text-accent">← Back to home</Link>
+          <Link href="/#journal" className="text-sm font-semibold text-muted hover:text-accent"><T v={ui.backHome} /></Link>
           <p className="mt-10 text-sm text-muted">
-            By {site.name}, <time dateTime={post.date}>{formatDate(post.date)}</time>. {post.readingTime}
+            By {site.name}, <time dateTime={post.date}>{formatDate(post.date)}</time>. <T v={post.readingTime} />
+          </p>
+          <p className="lang-note mt-2 text-sm italic text-muted">
+            <T v={ui.englishOnly} />
           </p>
         </Reveal>
         <h1 className="mt-5 font-display text-display tracking-[-0.03em]">
