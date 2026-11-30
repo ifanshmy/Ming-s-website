@@ -63,15 +63,17 @@ export function Nav() {
     };
   }, [pathname]);
 
-  // move the pill under the active link
+  // move the pill under the hovered link, or else the active section's link
+  const [hovered, setHovered] = useState<string | null>(null);
+  const target = hovered ?? (pathname === "/" ? active : null);
   useEffect(() => {
     const ul = list.current;
-    const link = active && pathname === "/" ? ul?.querySelector<HTMLElement>(`[data-id="${active}"]`) : null;
+    const link = target ? ul?.querySelector<HTMLElement>(`[data-id="${target}"]`) : null;
     if (!ul || !link) return setPill(null);
     const a = ul.getBoundingClientRect();
     const b = link.getBoundingClientRect();
     setPill({ left: b.left - a.left, width: b.width });
-  }, [active, pathname]);
+  }, [target]);
 
   const openMenu = () => {
     menu.current?.showModal();
@@ -97,7 +99,7 @@ export function Nav() {
             <span className="not-italic text-accent">.</span>
           </Link>
 
-          <ul ref={list} className="relative hidden items-center text-sm font-semibold lg:flex">
+          <ul ref={list} onMouseLeave={() => setHovered(null)} className="relative hidden items-center text-sm font-semibold lg:flex">
             {pill && (
               <span
                 aria-hidden
@@ -113,8 +115,11 @@ export function Nav() {
                   <Link
                     href={item.href}
                     data-id={id}
+                    onMouseEnter={() => setHovered(id)}
+                    onFocus={() => setHovered(id)}
+                    onBlur={() => setHovered(null)}
                     aria-current={isActive ? "true" : undefined}
-                    className={`block rounded-full px-4 py-2 transition-colors duration-200 ${isActive ? "text-accent" : "hover:text-accent"}`}
+                    className={`block rounded-full px-4 py-2 transition-colors duration-200 ${(hovered ?? (isActive ? id : null)) === id ? "text-accent" : "hover:text-accent"}`}
                   >
                     <T v={item.label} />
                   </Link>
