@@ -288,20 +288,16 @@ dialog::backdrop { background: color-mix(in oklab, var(--surface-dark) 72%, tran
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .snapshot { transform: none; }
-  .morph, .wander { animation: none; }
+  .wander { animation: none; }
 }
 
-/* Big title: each letter slowly changes shape (Fraunces weight + softness) and colour, in a wave */
-@keyframes morph {
-  0%, 100% { font-variation-settings: "SOFT" 0, "wght" 400; color: var(--foreground); }
-  25% { font-variation-settings: "SOFT" 100, "wght" 720; color: var(--accent); }
-  50% { font-variation-settings: "SOFT" 60, "wght" 560; color: var(--raw-violet-700); }
-  75% { font-variation-settings: "SOFT" 100, "wght" 650; color: var(--raw-teal-700); }
-}
-/* the ripple only plays while the cursor is on the name */
-@media (prefers-reduced-motion: no-preference) {
-  h1:hover .morph { animation: morph 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
-  h1:hover .morph-late { animation-delay: calc(var(--i) * 0.12s + 0.45s); }
+/* Big title: letters near the cursor soften, thicken slightly and blend toward the accent.
+   --p (0..1) is set per letter by ProximityName; resting state is light. */
+.morph {
+  --p: 0;
+  font-variation-settings: "SOFT" calc(30 + var(--p) * 70), "wght" calc(340 + var(--p) * 220);
+  color: color-mix(in oklab, var(--accent) calc(var(--p) * 100%), var(--foreground));
+  transition: font-variation-settings 220ms var(--ease-entrance), color 220ms var(--ease-entrance);
 }
 
 /* Hover text: words and heading letters lift and change colour under the cursor */

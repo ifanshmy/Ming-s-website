@@ -5,6 +5,7 @@ import { Snapshot } from "@/components/Snapshot";
 import { SplitText } from "@/components/motion/SplitText";
 import { Reveal } from "@/components/motion/Reveal";
 import { ContourCanvas } from "./ContourCanvas";
+import { ProximityName } from "./ProximityName";
 
 const icons = {
   trophy: (
@@ -22,6 +23,7 @@ const iconBg = ["bg-butter", "bg-blush", "bg-sky"];
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="wash-hero grain relative overflow-x-clip pt-32 pb-24 short:pt-24 lg:pt-40 lg:pb-32">
+      <ProximityName targetId="hero-title" />
       <ContourCanvas className="opacity-70 [mask-image:linear-gradient(to_bottom,black_75%,transparent)]" />
 
       <div className="relative mx-auto grid max-w-[90rem] items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-16">
@@ -33,9 +35,9 @@ export function Hero() {
           </Reveal>
 
           <h1 id="hero-title" className="mt-4 font-display text-impact tracking-[-0.035em]">
-            <SplitText text="Wong" by="letters" className="block font-normal" unitClassName="morph" delay={0.1} />
+            <SplitText text="Wong" by="letters" className="block" unitClassName="morph" delay={0.1} />
             <span className="block italic">
-              <SplitText text={site.firstName} by="letters" unitClassName="morph morph-late" delay={0.25} trail={<span className="not-italic text-accent">.</span>} />
+              <SplitText text={site.firstName} by="letters" unitClassName="morph" delay={0.25} trail={<span className="not-italic text-accent">.</span>} />
             </span>
           </h1>
 
