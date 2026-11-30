@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <section className="mx-auto max-w-[48rem] px-5 pt-40 pb-24 text-center sm:px-8">
-      <p className="eyebrow text-accent">Something went wrong</p>
+      <p className="sticker">Something went wrong</p>
       <h1 className="mt-5 font-display text-display italic tracking-[-0.03em]">
         Oops<span className="not-italic text-accent">.</span>
       </h1>

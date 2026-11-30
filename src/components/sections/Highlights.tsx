@@ -47,17 +47,17 @@ export function Highlights() {
       ref={section}
       id="highlights"
       aria-labelledby="highlights-title"
-      className="relative overflow-x-clip bg-surface-dark py-24 text-on-dark lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-20"
+      className="on-dark relative overflow-x-clip bg-surface-dark py-24 text-on-dark lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-20"
     >
       <div className="mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow text-accent-soft">{highlights.eyebrow}</p>
+            <p className="sticker">{highlights.items.length} moments</p>
             <h2 id="highlights-title" className="mt-5 font-display text-display tracking-[-0.03em]">
-              <SplitText text={highlights.title} trail={<span className="text-accent-soft">.</span>} />
+              <SplitText text={highlights.stripTitle} trail={<span className="text-accent-soft">.</span>} />
             </h2>
           </div>
-          <p className="max-w-[22rem] text-body text-on-dark-muted">{highlights.intro}</p>
+          <p className="max-w-[22rem] text-body text-on-dark-muted">Scroll sideways through the gallery, or keep scrolling down.</p>
         </div>
       </div>
 

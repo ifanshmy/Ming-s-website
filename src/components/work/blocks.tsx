@@ -73,7 +73,7 @@ export function Specs({ rows }: { rows: [string, string][] }) {
           <tr key={k} className="border-b border-border-muted">
             <th
               scope="row"
-              className="eyebrow w-2/5 py-4 pr-6 text-left align-top text-accent"
+              className="w-2/5 py-4 pr-6 text-left align-top text-sm font-semibold text-accent"
             >
               {k}
             </th>
@@ -96,7 +96,7 @@ export function Team({
       <ul className="grid gap-8 sm:grid-cols-3">
         {people.map((p) => (
           <li key={p.name}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-surface-blush">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-blush">
               <Photo
                 name={p.photo}
                 fill
@@ -106,7 +106,7 @@ export function Team({
               />
             </div>
             <p className="mt-4 font-display text-xl">{p.name}</p>
-            <p className="eyebrow mt-1 text-accent">{p.role}</p>
+            <p className="mt-1 text-sm font-semibold text-accent">{p.role}</p>
             <p className="mt-2 text-sm leading-relaxed text-muted">{p.note}</p>
           </li>
         ))}

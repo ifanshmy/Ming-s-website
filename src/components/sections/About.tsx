@@ -1,72 +1,56 @@
+import Link from "next/link";
 import { about } from "@/content/site";
-import { Photo } from "@/components/Photo";
+import { Snapshot } from "@/components/Snapshot";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 
+/** Wix "Hey, I'm Ming Hui" with the thumbs-up photo. */
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-x-clip bg-surface-blush py-24 lg:py-36">
-      <div className="mx-auto grid max-w-[90rem] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-16">
-        <div className="order-2 lg:order-1 lg:col-span-5 lg:self-start lg:sticky lg:top-28">
+    <section id="about" aria-labelledby="about-title" className="wash-blush grain relative overflow-x-clip py-24 lg:py-32">
+      <div className="mx-auto grid max-w-[90rem] items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-16">
+        <div className="order-2 mx-auto w-full max-w-[24rem] lg:order-1 lg:col-span-4 lg:mx-0">
           <Reveal>
-            <div className="grid aspect-[4/5] grid-cols-2 grid-rows-2 gap-3 sm:gap-4">
-              <div className="relative row-span-2 overflow-hidden rounded-[1.5rem]">
-                <Photo name={about.photos[0]} fill sizes="(min-width: 1024px) 20vw, 46vw" className="h-full w-full" />
-              </div>
-              <div className="relative overflow-hidden rounded-[1.5rem]">
-                <Photo name={about.photos[1]} fill sizes="(min-width: 1024px) 20vw, 46vw" className="h-full w-full" imgClassName="object-[50%_30%]" />
-              </div>
-              <div className="relative overflow-hidden rounded-[1.5rem]">
-                <Photo name={about.photos[2]} fill sizes="(min-width: 1024px) 20vw, 46vw" className="h-full w-full" imgClassName="object-[50%_25%]" />
-              </div>
-            </div>
+            <Snapshot name={about.photo} tilt={-3} tape="mint" aspect="3/4" sizes="(min-width: 1024px) 26vw, 80vw" imgClassName="object-[50%_20%]" caption={about.signoff} />
           </Reveal>
         </div>
 
-        <div className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
+        <div className="order-1 lg:order-2 lg:col-span-7 lg:col-start-6">
           <Reveal>
-            <p className="eyebrow text-accent">{about.eyebrow}</p>
+            <p className="sticker">{about.label}</p>
           </Reveal>
           <h2 id="about-title" className="mt-5 font-display text-display tracking-[-0.03em]">
             <SplitText text={about.title} trail={<span className="text-accent">.</span>} />
           </h2>
           <Reveal delay={0.15}>
-            <p className="mt-6 font-display text-2xl italic text-foreground">{about.lead}</p>
+            <p className="mt-5 font-display text-2xl italic">{about.lead}</p>
           </Reveal>
-          <div className="mt-8 space-y-5 text-body text-muted">
+          <div className="mt-7 max-w-[40rem] space-y-4 text-body text-muted">
             {about.paragraphs.map((p, i) => (
               <Reveal key={i} delay={0.2 + i * 0.05}>
                 <p>{p}</p>
               </Reveal>
             ))}
           </div>
-          <Reveal delay={0.35}>
-            <p className="mt-8 font-display text-xl italic text-accent">{about.signoff}</p>
-          </Reveal>
-
-          <dl className="mt-14 grid grid-cols-3 gap-6 border-t border-foreground/10 pt-8">
-            {about.stats.map((s, i) => (
-              <Reveal key={s.label} delay={0.1 * i}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd>
-                  <span className="block font-display text-5xl tracking-[-0.06em] sm:text-6xl">{s.value}</span>
-                  <span className="mt-2 block text-sm leading-snug text-muted">{s.label}</span>
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
 
           <Reveal delay={0.2}>
-            <div className="mt-14 rounded-[1.75rem] bg-background p-7 sm:p-9">
-              <p className="eyebrow flex items-center gap-3 text-accent">
-                <span className="relative flex h-2 w-2" aria-hidden>
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                {about.now.title}
-              </p>
-              <p className="mt-4 text-body text-muted">{about.now.body}</p>
-            </div>
+            <dl className="mt-10 grid max-w-[40rem] grid-cols-3 gap-3">
+              {about.stats.map((s, i) => (
+                <div key={s.label} className={`flex flex-col-reverse rounded-[1.25rem] p-4 sm:p-5 ${["bg-surface-paper/80", "bg-lilac", "bg-mint"][i % 3]}`}>
+                  <dt className="mt-1 text-xs font-medium leading-snug text-muted sm:text-sm">{s.label}</dt>
+                  <dd className="font-display text-4xl tracking-[-0.04em] sm:text-5xl">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+
+          <Reveal delay={0.25}>
+            <Link
+              href={about.cta.href}
+              className="mt-9 inline-flex rounded-full bg-surface-paper px-7 py-4 text-sm font-semibold ring-1 ring-inset ring-border-muted transition-colors duration-200 ease-entrance hover:text-accent hover:ring-accent"
+            >
+              {about.cta.label}
+            </Link>
           </Reveal>
         </div>
       </div>

@@ -24,12 +24,12 @@ export function Lens() {
   const step = (d: number) => setIndex((i) => (i + d + items.length) % items.length);
 
   return (
-    <section id="lens" aria-labelledby="lens-title" className="bg-surface-lilac py-24 lg:py-36">
+    <section id="lens" aria-labelledby="lens-title" className="wash-lilac grain py-24 lg:py-32">
       <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-16">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="eyebrow text-accent">{lens.eyebrow}</p>
+              <p className="sticker" style={{ "--sticker-dot": "var(--lilac-deep)" } as React.CSSProperties}>{lens.label}</p>
             </Reveal>
             <h2 id="lens-title" className="mt-5 font-display text-display tracking-[-0.03em]">
               <SplitText text={lens.title} trail={<span className="text-accent">.</span>} />

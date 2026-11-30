@@ -56,7 +56,7 @@ export function Nav() {
         ref={menu}
         onClose={() => lenis?.start()}
         aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-surface-blush p-0 text-foreground"
+        className="m-0 h-dvh max-h-none w-screen max-w-none wash-blush p-0 text-foreground"
       >
         <div className="flex h-full flex-col px-5 pb-10 sm:px-8">
           <div className="flex h-16 items-center justify-between">

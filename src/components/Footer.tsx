@@ -3,10 +3,10 @@ import { site } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="bg-surface-blush">
+    <footer className="wash-lilac">
       <div className="mx-auto max-w-[90rem] px-5 pb-10 pt-16 sm:px-8 lg:px-16">
-        <p className="font-display text-[clamp(3rem,12vw,10rem)] italic leading-none tracking-[-0.04em]">
-          {site.firstName}
+        <p className="font-display text-[clamp(2.75rem,9vw,8rem)] italic leading-none tracking-[-0.04em]">
+          {site.brand}
           <span className="not-italic text-accent">.</span>
         </p>
         <div className="mt-10 flex flex-wrap items-end justify-between gap-8 border-t border-foreground/10 pt-8 text-sm">

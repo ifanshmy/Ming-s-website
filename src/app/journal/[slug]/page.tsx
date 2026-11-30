@@ -37,9 +37,9 @@ export default async function Post({ params }: Props) {
     <article>
       <header className="mx-auto max-w-[56rem] px-5 pt-32 pb-12 text-center sm:px-8 lg:pt-44">
         <Reveal>
-          <Link href="/#journal" className="text-sm font-semibold text-muted hover:text-accent">← Journal</Link>
+          <Link href="/#journal" className="text-sm font-semibold text-muted hover:text-accent">← Back to home</Link>
           <p className="mt-10 text-sm text-muted">
-            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime} · by {site.name}
+            By {site.name}, <time dateTime={post.date}>{formatDate(post.date)}</time>. {post.readingTime}
           </p>
         </Reveal>
         <h1 className="mt-5 font-display text-display tracking-[-0.03em]">

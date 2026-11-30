@@ -4,8 +4,17 @@ import { notFound } from "next/navigation";
 import { projects } from "@/content/site";
 import { caseStudies } from "@/content/work";
 import { Photo } from "@/components/Photo";
+import { photos } from "@/content/photos";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
+
+const tintBg = {
+  sky: "bg-sky",
+  mint: "bg-mint",
+  butter: "bg-butter",
+  lilac: "bg-lilac",
+  blush: "bg-blush",
+} as const;
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -46,13 +55,20 @@ export default async function CaseStudy({ params }: Props) {
         <header className="pt-28 pb-12 lg:pt-40 lg:pb-16">
           <Reveal>
             <Link
-              href="/#work"
-              className="text-sm font-semibold text-muted hover:text-accent"
+              href={p.slug === "snapwatt" ? "/#projects" : "/#work"}
+              className="flex w-fit text-sm font-semibold text-muted hover:text-accent"
             >
-              ← All work
+              ← Back to home
             </Link>
-            <p className="eyebrow mt-10 text-accent">
-              {p.kicker} · {p.year}
+            <p
+              className="sticker mt-10"
+              style={
+                {
+                  "--sticker-dot": `var(--${p.tint}-deep)`,
+                } as React.CSSProperties
+              }
+            >
+              {p.kicker}, {p.year}
             </p>
           </Reveal>
           <h1 className="mt-5 max-w-[56rem] font-display text-display tracking-[-0.03em]">
@@ -70,7 +86,13 @@ export default async function CaseStudy({ params }: Props) {
 
         <Reveal>
           <div
-            className={`relative aspect-[16/9] overflow-hidden rounded-[2rem] ${
+            style={{
+              aspectRatio: Math.max(
+                16 / 9,
+                photos[p.cover].width / photos[p.cover].height,
+              ),
+            }}
+            className={`relative overflow-hidden rounded-[2rem] ${
               contain
                 ? "bg-surface-paper ring-1 ring-inset ring-border-muted"
                 : ""
@@ -89,9 +111,11 @@ export default async function CaseStudy({ params }: Props) {
 
         <div className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
           <aside className="lg:col-span-3" aria-label="Project facts">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-[1.5rem] bg-surface-blush p-6 sm:grid-cols-3 lg:sticky lg:top-28 lg:grid-cols-1">
+            <dl
+              className={`grid grid-cols-2 gap-x-6 gap-y-5 rounded-[1.5rem] p-6 ${tintBg[p.tint]} sm:grid-cols-3 lg:sticky lg:top-28 lg:grid-cols-1`}
+            >
               <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-                <dt className="eyebrow text-accent">My role</dt>
+                <dt className="text-sm font-semibold text-accent">My role</dt>
                 <dd className="mt-2 text-sm font-semibold leading-snug">
                   {p.role}
                 </dd>
@@ -110,12 +134,14 @@ export default async function CaseStudy({ params }: Props) {
                 </div>
               ))}
               <div className="col-span-2 border-t border-foreground/10 pt-5 sm:col-span-3 lg:col-span-1">
-                <dt className="eyebrow text-accent">Built with</dt>
+                <dt className="text-sm font-semibold text-accent">
+                  Built with
+                </dt>
                 <dd className="mt-3 flex flex-wrap gap-2">
                   {p.tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-background px-3 py-1 text-xs font-semibold"
+                      className="rounded-full bg-surface-paper/80 px-3 py-1 text-xs font-semibold"
                     >
                       {t}
                     </span>
@@ -131,13 +157,13 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </article>
 
-      <nav aria-label="Next project" className="bg-surface-blush">
+      <nav aria-label="Next project" className="wash-lilac grain">
         <Link
           href={`/work/${next.slug}/`}
           className="group mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 py-16 sm:px-8 lg:px-16 lg:py-24"
         >
           <span>
-            <span className="eyebrow text-accent">Next project</span>
+            <span className="sticker">Next project</span>
             <span className="mt-4 block font-display text-display italic tracking-[-0.03em] transition-colors duration-150 ease-entrance group-hover:text-accent">
               {next.title}
             </span>

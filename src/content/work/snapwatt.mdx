@@ -4,57 +4,41 @@ Most households only find out what their appliances cost when the bill arrives. 
 
 We wanted a plug that makes that cost visible: live, per appliance, in money and in carbon.
 
-<Figure photo="snapwatt-duo" caption="Two SnapWatt prototypes. A plug people want on their desk gets used, so we gave it a personality." wide />
+## How a spark became a team
 
-## My role
+We are **Team Syok Circuit**, a diverse, gender-balanced group of mechanical engineering students from UKM. During our semester break we joined the Things Sentral Project under Assoc. Prof. Dr. Mohamad Hanif bin Md Saad as assistant project interns, and designed an IoT smart plug connected to the Things Sentral cloud.
 
-I worked on **embedded programming and cloud integration** in Team Syok Circuit, a three-person team of Year 3 mechanical students, as an Assistant Researcher on the Things Sentral Project under Assoc. Prof. Dr. Mohamad Hanif bin Md Saad.
+<Figure photo="ts-sensor-wiring" caption="Where it started: wiring a sensor on a breadboard." wide />
+
+My part was **embedded programming and cloud integration**:
 
 - Designed and optimised the circuit layout: ESP32, relay control, current and voltage sensing, and an OLED readout.
 - Wrote the firmware in Arduino C/C++ and connected each plug to the Things Sentral cloud for real-time monitoring.
 - Built the live dashboard that shows usage and cost as it happens.
 
-<Team
-  people={[
-    { name: "Wong Ming Hui", role: "Embedded & cloud", photo: "ming-portrait", note: "Developed and optimised circuit layouts with real-time monitoring dashboard integration on the Things Sentral platform." },
-    { name: "Irfan Syahmi Norazman", role: "Circuit & IoT dashboard", photo: "team-irfan", note: "Implemented smart plug connectivity with the Things Sentral cloud, enabling real-time data monitoring and device control." },
-    { name: "Idlan Zafran Mohd Zaidie", role: "3D design & hardware", photo: "team-idlan", note: "Designed and fabricated optimised 3D-printed casings for the smart plugs and sensor nodes." },
-  ]}
-/>
-
-## Process
-
-**1. Prove the circuit on a breadboard first.** Before anything was soldered, we wired the ESP32, relay and OLED on a breadboard to test switching and readings safely at low voltage.
-
-<Gallery photos={["ts-prototype", "ts-hands-wiring", "ts-sensor-wiring"]} />
-
-**2. Draw it properly, then solder it.** The final wiring was drawn in Cirkit Designer: a Hi-Link AC-DC supply, current sensor, relay and a 1.3-inch OLED. The diagram became the reference for the hand-soldered relay board.
-
-<Figure photo="circuit-diagram" caption="The smart plug's wiring diagram in Cirkit Designer." />
-
-<Gallery photos={["ts-relay-board", "ts-soldering", "ts-programming"]} />
-
-**3. Make it modular.** Instead of one plug that does everything, SnapWatt uses a slide-and-snap design. A night light, a temperature and humidity sensor, USB ports and a monitoring screen click on only when you need them.
-
-<Gallery photos={["enclosure-ultrasonic", "enclosure-motion", "enclosure-temperature", "enclosure-ultrasonic-front", "enclosure-motion-side", "enclosure-temperature-side"]} caption="3D-printed sensor enclosures: ultrasonic, motion (PIR) and temperature." />
-
-**4. Print, test, repeat.** We designed a library of enclosures in CAD and printed them in batches, reworking ribs, vents and tabs after each fitting session.
-
-<Gallery photos={["ts-cad-library", "ts-printed-parts", "ts-housing-batch", "ts-lab-bench"]} cols={2} />
-
-**5. Put the data in the cloud.** Each plug streams to Things Sentral, where the dashboard shows live power, cost and history. Users can view, control and schedule appliances remotely.
-
-<Figure photo="ts-dashboard" caption="Configuring the Things Sentral project dashboard." wide />
-
 ## Teaching it forward
-
-<Figure photo="ts-banner" caption="Things Sentral 2025: bridging innovation with digital intelligence." wide />
 
 As an IoT trainer and technical speaker, I helped run hands-on workshops on embedded systems, sensor integration and cloud dashboards. Students built working IoT setups with Arduino (C/C++) and watched their own data go live.
 
-<Gallery photos={["ts-presenting", "ts-helping", "ts-students-coding", "ts-tablet", "ts-workshop-group", "ts-class-photo"]} />
+<Gallery photos={["ts-presenting", "ts-helping", "ts-dashboard", "ts-tablet"]} cols={2} />
 
-<Figure photo="ts-recognition" caption="At the Things Sentral for Cloud-Based IoT Development with ESP32 workshop." />
+## Process
+
+**1. Prove the circuit first.** Before anything was soldered, we wired the ESP32, relay and OLED on a breadboard to test switching and readings safely at low voltage.
+
+<Gallery photos={["ts-printed-parts", "ts-hands-wiring", "ts-workshop-group"]} />
+
+**2. Solder it and program it.** The tested circuit became a hand-soldered relay board, programmed at the lab bench.
+
+<Gallery photos={["ts-soldering", "ts-programming", "ts-relay-board"]} />
+
+**3. Design the housings.** We designed a library of enclosures in CAD and printed them in batches, reworking ribs, vents and tabs after each fitting session.
+
+<Gallery photos={["ts-lab-bench", "ts-cad-library", "ts-housing-batch"]} />
+
+**4. Make it modular.** Instead of one plug that does everything, SnapWatt uses a slide-and-snap design. A night light, a temperature and humidity sensor, USB ports and a monitoring screen click on only when you need them.
+
+<Gallery photos={["ts-certificates", "ts-prototype"]} cols={2} />
 
 ## Result
 
@@ -63,19 +47,33 @@ As an IoT trainer and technical speaker, I helped run hands-on workshops on embe
 - **Things Sentral Internship Program 2025** certificates for the whole team.
 - A business case at **RM150 (about USD 38) per modular set**, with a projected 125% return on investment. {/* TODO: confirm figures before quoting externally */}
 
-<Gallery photos={["snapwatt-pink", "snapwatt-duo-reflection", "ts-certificates"]} />
-
 <Gallery photos={["snapwatt-poster-meter", "snapwatt-poster-modular"]} cols={2} natural caption="Competition posters: SnapWatt Smart Energy Power Meter and Smart Modular Plug." />
+
+<Gallery photos={["enclosure-temperature", "snapwatt-duo", "enclosure-motion-side", "enclosure-ultrasonic"]} cols={2} caption="The finished sensor enclosures and the two SnapWatt prototypes." />
+
+<Figure photo="circuit-diagram" caption="The smart plug's wiring diagram in Cirkit Designer." />
+
+<Gallery photos={["ts-recognition", "ts-class-photo", "ts-students-coding"]} caption="At the Things Sentral for Cloud-Based IoT Development with ESP32 workshop." />
+
+## Meet the team
+
+<Team
+  people={[
+    { name: "Wong Ming Hui", role: "Embedded programming and cloud integration", photo: "ming-portrait", note: "Developed and optimised circuit layouts with real-time monitoring dashboard integration on the Things Sentral platform." },
+    { name: "Irfan Syahmi Norazman", role: "Circuit architect and IoT dashboard design", photo: "team-irfan", note: "Implemented smart plug connectivity with the Things Sentral cloud, enabling real-time data monitoring and device control." },
+    { name: "Idlan Zafran Mohd Zaidie", role: "3D design and hardware integration", photo: "team-idlan", note: "Designed and fabricated optimised 3D-printed casings for the smart plugs and sensor nodes." },
+  ]}
+/>
 
 ## Built with
 
 <Specs
   rows={[
     ["Microcontroller", "ESP32"],
-    ["Hardware", "Relay module, current & voltage sensing, Hi-Link AC-DC 5 V, 1.3\" OLED"],
-    ["Modules", "Night light, temperature & humidity sensor, USB ports, monitoring screen"],
+    ["Hardware", "Relay module, current and voltage sensing, Hi-Link AC-DC 5 V, 1.3\" OLED"],
+    ["Modules", "Night light, temperature and humidity sensor, USB ports, monitoring screen"],
     ["Firmware", "Arduino (C/C++)"],
-    ["Cloud", "Things Sentral platform + live dashboard"],
+    ["Cloud", "Things Sentral platform and live dashboard"],
     ["Design", "CAD, Cirkit Designer, 3D printing"],
     ["Mentors", "Assoc. Prof. Dr. Mohamad Hanif bin Md Saad, Dr. Nashrah Hani"],
   ]}

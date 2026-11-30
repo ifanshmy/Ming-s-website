@@ -5,6 +5,7 @@ import { journal, projects } from "../src/content/site";
 const widths = [375, 768, 1024, 1280, 1440, 1920];
 const routes = [
   "/",
+  "/highlights/",
   ...projects.map((p) => `/work/${p.slug}/`),
   ...journal.posts.map((p) => `/journal/${p.slug}/`),
   "/this-page-does-not-exist/",
@@ -46,7 +47,7 @@ test("mobile menu is a modal dialog that closes on Escape", async ({ page }) => 
   await page.getByRole("button", { name: "Menu" }).click();
   const dialog = page.getByRole("dialog", { name: "Menu" });
   await expect(dialog).toBeVisible();
-  await expect(page.getByRole("button", { name: "Close" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Close", exact: true })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
@@ -66,7 +67,15 @@ test("lens lightbox opens, steps and closes", async ({ page }) => {
   await expect(viewer).toBeVisible();
   await expect(viewer.getByText("Venice, Italy")).toBeVisible();
   await page.keyboard.press("ArrowRight");
-  await expect(viewer.getByText("Mount Bromo, Indonesia")).toBeVisible();
+  await expect(viewer.getByText("Above the clouds, China")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(viewer).toBeHidden();
+});
+
+test("our projects slideshow steps through photos", async ({ page }) => {
+  await page.goto("/");
+  const carousel = page.getByRole("group", { name: "Smart plug photos" });
+  await expect(carousel.getByText("1 of 6")).toBeVisible();
+  await carousel.getByRole("button", { name: "Next photo" }).click();
+  await expect(carousel.getByText("2 of 6")).toBeVisible();
 });
