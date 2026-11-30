@@ -11,7 +11,7 @@ export function Cursor() {
   const ring = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!matchMedia("(pointer: fine)").matches) return;
+    if (!matchMedia("(any-pointer: fine)").matches) return;
     const root = document.documentElement;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const d = dot.current!;

@@ -292,11 +292,10 @@ dialog::backdrop { background: color-mix(in oklab, var(--surface-dark) 72%, tran
 }
 
 /* Big title: letters near the cursor soften, thicken slightly and blend toward the accent.
-   --p (0..1) is set per letter by ProximityName; resting state is light. */
+   ProximityName writes the values onto each letter; resting state is light. */
 .morph {
-  --p: 0;
-  font-variation-settings: "SOFT" calc(30 + var(--p) * 70), "wght" calc(340 + var(--p) * 220);
-  color: color-mix(in oklab, var(--accent) calc(var(--p) * 100%), var(--foreground));
+  font-variation-settings: "SOFT" 30, "wght" 340;
+  color: var(--foreground);
   transition: font-variation-settings 220ms var(--ease-entrance), color 220ms var(--ease-entrance);
 }
 
