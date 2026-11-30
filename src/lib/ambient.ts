@@ -1,33 +1,32 @@
 /**
- * Happy, gentle background music generated live with the Web Audio API, so
- * there is no audio file to download and nothing to license.
+ * "Sunny kalimba": cheerful background music generated live with the Web Audio
+ * API, so there is no audio file to download and nothing to license.
  *
- * A bright loop at 96 BPM in C major: I - V - vi - IV (C, G, Am, F), one bar each.
- * - Marimba-like arpeggio on every eighth note (bouncy, soft attack, short decay)
- * - Warm round bass on beats 1 and 3
- * - A little whistled-style melody that answers every other bar
- * - Soft chord bed underneath, plus a light reverb
- * Master volume stays low so it sits in the background.
+ * 108 BPM in F major, one bar per chord: F - Dm - Bb - C (I vi IV V).
+ * - Kalimba (sine + bright overtone) playing a syncopated pattern
+ * - Round plucked bass with a little bounce
+ * - Soft shaker on the off-beats
+ * - A bell melody that sings every other bar
  */
-const BPM = 96;
-const EIGHTH = 60 / BPM / 2;
-const VOLUME = 0.28;
+const BPM = 108;
+const STEP = 60 / BPM / 2; // eighth note
+const VOLUME = 0.6;
 
-// chord tones (MIDI) per bar
 const BARS = [
-  { bass: 36, chord: [60, 64, 67, 72] }, // C
-  { bass: 43, chord: [59, 62, 67, 71] }, // G
-  { bass: 45, chord: [60, 64, 69, 72] }, // Am
-  { bass: 41, chord: [60, 65, 69, 72] }, // F
+  { bass: 41, tones: [65, 69, 72, 77] }, // F
+  { bass: 38, tones: [62, 65, 69, 74] }, // Dm
+  { bass: 46, tones: [62, 65, 70, 74] }, // Bb
+  { bass: 48, tones: [64, 67, 72, 76] }, // C
 ];
-// arpeggio pattern over 8 eighths: indexes into chord
-const ARP = [0, 2, 1, 3, 2, 1, 3, 2];
-// melody phrases (MIDI, 0 = rest), 8 eighths, played on odd bars
-const PHRASES = [
-  [76, 0, 79, 0, 81, 79, 76, 0],
-  [74, 0, 76, 79, 0, 76, 74, 0],
-  [76, 77, 79, 0, 84, 0, 81, 0],
-  [77, 0, 76, 74, 72, 0, 0, 0],
+// kalimba: which chord tone on each eighth (-1 = rest) -> syncopated
+const KALIMBA = [0, 2, -1, 3, 1, -1, 2, 3];
+// bass on eighths 0, 3, 4
+const BASS_STEPS = [0, 3, 4];
+const BELL = [
+  [81, 0, 79, 77, 0, 77, 79, 0],
+  [77, 0, 76, 74, 0, 72, 74, 0],
+  [74, 77, 0, 79, 81, 0, 79, 0],
+  [79, 0, 77, 76, 0, 72, 0, 0],
 ];
 
 const hz = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12);
@@ -35,8 +34,9 @@ const hz = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12);
 export class Ambient {
   private ctx: AudioContext | null = null;
   private master!: GainNode;
-  private dry!: GainNode;
+  private bus!: GainNode;
   private wet!: GainNode;
+  private noise!: AudioBuffer;
   private timer = 0;
   private nextTime = 0;
   private step = 0;
@@ -48,96 +48,90 @@ export class Ambient {
     this.master = ctx.createGain();
     this.master.gain.value = 0;
     const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.ratio.value = 3;
     this.master.connect(comp).connect(ctx.destination);
 
-    const len = Math.floor(ctx.sampleRate * 2.2);
+    const len = Math.floor(ctx.sampleRate * 1.8);
     const impulse = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) {
-      const data = impulse.getChannelData(c);
-      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const d = impulse.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
     }
     const reverb = ctx.createConvolver();
     reverb.buffer = impulse;
     this.wet = ctx.createGain();
-    this.wet.gain.value = 0.3;
-    this.dry = ctx.createGain();
-    this.dry.gain.value = 0.85;
+    this.wet.gain.value = 0.28;
+    this.bus = ctx.createGain();
     this.wet.connect(reverb).connect(this.master);
-    this.dry.connect(this.master);
+    this.bus.connect(this.master);
+
+    this.noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.2), ctx.sampleRate);
+    const n = this.noise.getChannelData(0);
+    for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
   }
 
-  private voice(at: number, midi: number, opts: { type: OscillatorType; peak: number; attack: number; decay: number; partial?: number }) {
+  private tone(at: number, freq: number, type: OscillatorType, peak: number, decay: number, overtone?: { ratio: number; gain: number }) {
     const ctx = this.ctx!;
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, at);
-    env.gain.exponentialRampToValueAtTime(opts.peak, at + opts.attack);
-    env.gain.exponentialRampToValueAtTime(0.0001, at + opts.attack + opts.decay);
-    env.connect(this.dry);
+    env.gain.exponentialRampToValueAtTime(peak, at + 0.006);
+    env.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    env.connect(this.bus);
     env.connect(this.wet);
     const osc = ctx.createOscillator();
-    osc.type = opts.type;
-    osc.frequency.value = hz(midi);
+    osc.type = type;
+    osc.frequency.value = freq;
     osc.connect(env);
     osc.start(at);
-    osc.stop(at + opts.attack + opts.decay + 0.05);
-    if (opts.partial) {
-      // a quiet overtone gives the wooden "marimba" colour
+    osc.stop(at + decay + 0.05);
+    if (overtone) {
       const o2 = ctx.createOscillator();
       const g2 = ctx.createGain();
-      o2.type = "sine";
-      o2.frequency.value = hz(midi) * opts.partial;
-      g2.gain.value = 0.18;
+      o2.frequency.value = freq * overtone.ratio;
+      g2.gain.setValueAtTime(overtone.gain, at);
+      g2.gain.exponentialRampToValueAtTime(0.0001, at + decay * 0.25);
       o2.connect(g2).connect(env);
       o2.start(at);
-      o2.stop(at + opts.attack + opts.decay * 0.4);
+      o2.stop(at + decay * 0.3);
     }
   }
 
-  private pad(at: number, chord: number[]) {
+  private shaker(at: number, peak: number) {
     const ctx = this.ctx!;
-    const dur = EIGHTH * 8;
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 1200;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 6500;
     const env = ctx.createGain();
-    env.gain.setValueAtTime(0, at);
-    env.gain.linearRampToValueAtTime(0.018, at + 0.4);
-    env.gain.linearRampToValueAtTime(0, at + dur + 0.3);
-    filter.connect(env);
-    env.connect(this.wet);
-    env.connect(this.dry);
-    for (const n of chord.slice(0, 3)) {
-      const osc = ctx.createOscillator();
-      osc.type = "triangle";
-      osc.frequency.value = hz(n);
-      osc.connect(filter);
-      osc.start(at);
-      osc.stop(at + dur + 0.4);
-    }
+    env.gain.setValueAtTime(0.0001, at);
+    env.gain.exponentialRampToValueAtTime(peak, at + 0.01);
+    env.gain.exponentialRampToValueAtTime(0.0001, at + 0.09);
+    src.connect(hp).connect(env).connect(this.bus);
+    src.start(at);
+    src.stop(at + 0.12);
   }
 
   private schedule = () => {
-    const ahead = this.ctx!.currentTime + 0.4;
+    const ahead = this.ctx!.currentTime + 0.35;
     while (this.nextTime < ahead) {
-      const t = this.nextTime;
-      const barIndex = Math.floor(this.step / 8);
-      const inBar = this.step % 8;
-      const bar = BARS[barIndex % BARS.length];
-      // gentle swing on off-beats
-      const at = inBar % 2 ? t + EIGHTH * 0.12 : t;
+      const bar = Math.floor(this.step / 8);
+      const s = this.step % 8;
+      const chord = BARS[bar % BARS.length];
+      const at = s % 2 ? this.nextTime + STEP * 0.1 : this.nextTime; // light swing
 
-      if (inBar === 0) this.pad(at, bar.chord);
-      if (inBar === 0 || inBar === 4) this.voice(at, bar.bass, { type: "sine", peak: 0.16, attack: 0.01, decay: 0.55 });
-      this.voice(at, bar.chord[ARP[inBar]], { type: "sine", peak: 0.07, attack: 0.005, decay: 0.32, partial: 3.98 });
-
-      if (barIndex % 2 === 1) {
-        const phrase = PHRASES[Math.floor(barIndex / 2) % PHRASES.length];
-        const note = phrase[inBar];
-        if (note) this.voice(at, note, { type: "triangle", peak: 0.05, attack: 0.02, decay: 0.45 });
+      const k = KALIMBA[s];
+      if (k >= 0) this.tone(at, hz(chord.tones[k] + 12), "sine", 0.09, 0.7, { ratio: 5.4, gain: 0.25 });
+      if (BASS_STEPS.includes(s)) this.tone(at, hz(chord.bass), "triangle", s === 0 ? 0.22 : 0.15, 0.4);
+      if (s % 2 === 1) this.shaker(at, 0.05);
+      if (bar % 2 === 1) {
+        const note = BELL[Math.floor(bar / 2) % BELL.length][s];
+        if (note) this.tone(at, hz(note), "sine", 0.06, 1.1, { ratio: 2.76, gain: 0.3 });
       }
 
       this.step++;
-      this.nextTime += EIGHTH;
+      this.nextTime += STEP;
     }
   };
 
@@ -150,7 +144,7 @@ export class Ambient {
     this.step = 0;
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setValueAtTime(this.master.gain.value, now);
-    this.master.gain.linearRampToValueAtTime(VOLUME, now + 1.5);
+    this.master.gain.linearRampToValueAtTime(VOLUME, now + 1.2);
     window.clearInterval(this.timer);
     this.schedule();
     this.timer = window.setInterval(this.schedule, 100);

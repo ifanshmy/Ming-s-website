@@ -12,10 +12,12 @@ type Props = {
   className?: string;
   /** Rendered glued to the last word (e.g. the accent full stop) so it never wraps alone. */
   trail?: React.ReactNode;
+  /** Extra class on every letter/word, with its index in --i (for staggered CSS animations). */
+  unitClassName?: string;
 };
 
 /** Each word or letter rises in on its own spring. Screen readers get the plain text. */
-export function SplitText({ text, by = "words", delay = 0, once = true, preset = "reveal", className = "", trail }: Props) {
+export function SplitText({ text, by = "words", delay = 0, once = true, preset = "reveal", className = "", trail, unitClassName = "" }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once, margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();
@@ -29,7 +31,8 @@ export function SplitText({ text, by = "words", delay = 0, once = true, preset =
     return (
       <motion.span
         key={key}
-        className="inline-block"
+        className={`inline-block ${unitClassName}`}
+        style={{ "--i": index } as React.CSSProperties}
         initial={reduce ? false : { opacity: 0, y }}
         animate={inView || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y }}
         transition={{ ...spring[preset], delay: delay + index * step }}

@@ -33,9 +33,9 @@ export function Hero() {
           </Reveal>
 
           <h1 id="hero-title" className="mt-4 font-display text-impact tracking-[-0.035em]">
-            <SplitText text="Wong" by="letters" className="block font-normal" delay={0.1} />
+            <SplitText text="Wong" by="letters" className="block font-normal" unitClassName="morph" delay={0.1} />
             <span className="block italic">
-              <SplitText text={site.firstName} by="letters" delay={0.25} trail={<span className="not-italic text-accent">.</span>} />
+              <SplitText text={site.firstName} by="letters" unitClassName="morph morph-late" delay={0.25} trail={<span className="not-italic text-accent">.</span>} />
             </span>
           </h1>
 
@@ -101,7 +101,7 @@ export function Hero() {
           </Reveal>
           {/* Floating glass badge */}
           <Reveal delay={1} className="absolute -left-2 bottom-24 z-10 sm:-left-10">
-            <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
+            <div className="wander glass flex items-center gap-3 rounded-2xl px-4 py-3">
               <span className="relative flex h-2.5 w-2.5" aria-hidden>
                 <span className="absolute inline-flex h-full w-full rounded-full bg-mint-deep opacity-75 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-mint-deep ring-2 ring-surface-paper" />

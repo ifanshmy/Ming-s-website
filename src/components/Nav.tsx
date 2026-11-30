@@ -85,7 +85,7 @@ export function Nav() {
         </a>
         <nav
           aria-label="Main"
-          className={`glass relative mx-auto flex h-14 max-w-[84rem] items-center justify-between overflow-hidden rounded-full pl-5 pr-2 transition-[box-shadow,background-color] duration-300 sm:pl-6 lg:h-16 ${
+          className={`glass relative mx-auto flex h-14 max-w-[84rem] items-center justify-between rounded-full pl-5 pr-2 transition-[box-shadow,background-color] duration-300 sm:pl-6 lg:h-16 ${
             scrolled ? "" : "!shadow-none"
           }`}
         >
@@ -128,8 +128,8 @@ export function Nav() {
             </button>
           </div>
 
-          {/* reading progress */}
-          <span aria-hidden className="progress-line absolute inset-x-6 bottom-0 h-[3px] rounded-full" style={{ transform: `scaleX(${progress})` }} />
+          {/* reading progress traced around the menu card */}
+          <ProgressRing progress={progress} />
         </nav>
 
         <dialog ref={menu} onClose={() => lenis?.start()} aria-label="Menu" className="m-0 h-dvh max-h-none w-screen max-w-none wash-hero p-0 text-foreground">
@@ -183,5 +183,47 @@ export function Nav() {
         </svg>
       </button>
     </>
+  );
+}
+
+/** Pastel gradient stroke that runs clockwise around the rounded menu as you read. */
+function ProgressRing({ progress }: { progress: number }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const host = ref.current?.parentElement;
+    if (!host) return;
+    const ro = new ResizeObserver(() => setSize({ w: host.clientWidth, h: host.clientHeight }));
+    ro.observe(host);
+    return () => ro.disconnect();
+  }, []);
+  const { w, h } = size;
+  return (
+    <svg ref={ref} aria-hidden className="pointer-events-none absolute -inset-px overflow-visible" width={w + 2} height={h + 2}>
+      <defs>
+        <linearGradient id="nav-ring" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" style={{ stopColor: "var(--sky-deep)" }} />
+          <stop offset="0.35" style={{ stopColor: "var(--lilac-deep)" }} />
+          <stop offset="0.7" style={{ stopColor: "var(--blush-deep)" }} />
+          <stop offset="1" style={{ stopColor: "var(--butter-deep)" }} />
+        </linearGradient>
+      </defs>
+      {w > 0 && (
+        <rect
+          x={1.5}
+          y={1.5}
+          width={w - 1}
+          height={h - 1}
+          rx={(h - 1) / 2}
+          fill="none"
+          stroke="url(#nav-ring)"
+          strokeWidth={3}
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray={`${progress} 1`}
+          opacity={progress > 0.002 ? 1 : 0}
+        />
+      )}
+    </svg>
   );
 }

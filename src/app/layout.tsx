@@ -5,6 +5,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
 import { Cursor } from "@/components/Cursor";
+import { ClickSound } from "@/components/ClickSound";
+import { ScrollFX } from "@/components/motion/ScrollFX";
 import { langBootScript } from "@/lib/i18n";
 import "./globals.css";
 
@@ -53,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </SmoothScroll>
         <Cursor />
+        <ClickSound />
+        <ScrollFX />
       </body>
     </html>
   );

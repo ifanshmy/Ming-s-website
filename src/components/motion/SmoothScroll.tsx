@@ -1,33 +1,31 @@
 "use client";
-import { ReactLenis, type LenisRef } from "lenis/react";
+import { ReactLenis, useLenis } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** One clock: GSAP's ticker drives Lenis, and Lenis drives ScrollTrigger. */
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
+function disableSmoothing(lenis: NonNullable<ReturnType<typeof useLenis>>) {
+  lenis.options.smoothWheel = false;
+  lenis.options.lerp = 1;
+}
 
+/** Keeps GSAP ScrollTrigger in step with Lenis, and turns smoothing off for reduced motion. */
+function LenisBridge() {
+  const lenis = useLenis(() => ScrollTrigger.update());
   useEffect(() => {
-    const lenis = lenisRef.current?.lenis;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      lenis?.destroy();
-      return;
-    }
-    const update = (time: number) => lenis?.raf(time * 1000);
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-    lenis?.on("scroll", ScrollTrigger.update);
-    return () => {
-      gsap.ticker.remove(update);
-      lenis?.off("scroll", ScrollTrigger.update);
-    };
-  }, []);
+    if (!lenis) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) disableSmoothing(lenis);
+    ScrollTrigger.refresh();
+  }, [lenis]);
+  return null;
+}
 
+export function SmoothScroll({ children }: { children: React.ReactNode }) {
   return (
-    <ReactLenis root ref={lenisRef} options={{ autoRaf: false, smoothWheel: true, anchors: true, lerp: 0.1 }}>
+    <ReactLenis root options={{ autoRaf: true, smoothWheel: true, anchors: true, lerp: 0.1 }}>
+      <LenisBridge />
       {children}
     </ReactLenis>
   );

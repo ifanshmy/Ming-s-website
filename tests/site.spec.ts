@@ -102,3 +102,18 @@ test("music button toggles", async ({ page }) => {
   await btn.click();
   await expect(btn).toHaveAttribute("aria-pressed", "false");
 });
+
+test("mouse wheel scrolls the page and back-to-top returns", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await page.mouse.move(640, 400);
+  for (let i = 0; i < 8; i++) {
+    await page.mouse.wheel(0, 300);
+    await page.waitForTimeout(40);
+  }
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+  await page.evaluate(() => scrollTo(0, 4000));
+  await page.waitForTimeout(500);
+  await page.locator('[aria-label="Back to top"]').click();
+  await expect.poll(() => page.evaluate(() => scrollY), { timeout: 5000 }).toBeLessThan(5);
+});

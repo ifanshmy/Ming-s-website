@@ -22,23 +22,26 @@ export function Highlights() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference) and (min-height: 640px)", () => {
-        const el = track.current!;
-        gsap.set(el, { overflowX: "visible" });
-        const distance = () => el.scrollWidth - el.clientWidth;
-        gsap.to(el, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section.current,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-          },
-        });
-      });
+      mm.add(
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference) and (min-height: 640px)",
+        () => {
+          const el = track.current!;
+          gsap.set(el, { overflowX: "visible" });
+          const distance = () => el.scrollWidth - el.clientWidth;
+          gsap.to(el, {
+            x: () => -distance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: section.current,
+              start: "top top",
+              end: () => `+=${distance()}`,
+              pin: true,
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+        },
+      );
     },
     { scope: section },
   );
@@ -55,8 +58,20 @@ export function Highlights() {
             <p className="sticker">
               <T v={highlights.count} />
             </p>
-            <h2 id="highlights-title" className="mt-3 font-display text-display tracking-[-0.03em]">
-              <T v={highlights.stripTitle} render={(s) => <SplitText text={s} trail={<span className="text-accent-soft">.</span>} />} />
+            <h2
+              data-fx="heading"
+              id="highlights-title"
+              className="mt-3 font-display text-display tracking-[-0.03em]"
+            >
+              <T
+                v={highlights.stripTitle}
+                render={(s) => (
+                  <SplitText
+                    text={s}
+                    trail={<span className="text-accent-soft">.</span>}
+                  />
+                )}
+              />
             </h2>
           </div>
           <p className="max-w-[22rem] text-body text-on-dark-muted">
@@ -73,9 +88,15 @@ export function Highlights() {
         aria-label="Competition and programme highlights"
       >
         {highlights.items.map((h, i) => (
-          <li key={h.photo} data-cursor="view" className={`group w-[78vw] shrink-0 snap-start sm:w-[22rem] ${i % 2 ? "lg:mt-16" : ""}`}>
+          <li
+            key={h.photo}
+            data-cursor="view"
+            className={`group w-[78vw] shrink-0 snap-start sm:w-[22rem] ${i % 2 ? "lg:mt-16" : ""}`}
+          >
             <figure>
-              <div className={`relative overflow-hidden ${i % 3 === 0 ? "arch aspect-[3/4]" : "aspect-[4/5] rounded-[1.5rem]"}`}>
+              <div
+                className={`relative overflow-hidden ${i % 3 === 0 ? "arch aspect-[3/4]" : "aspect-[4/5] rounded-[1.5rem]"}`}
+              >
                 <Photo
                   name={h.photo}
                   fill

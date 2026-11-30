@@ -12,12 +12,17 @@ export function CurrentProject() {
   const [index, setIndex] = useState(0);
   const slides = current.slides;
   const slide = slides[index];
-  const go = (d: number) => setIndex((i) => (i + d + slides.length) % slides.length);
+  const go = (d: number) =>
+    setIndex((i) => (i + d + slides.length) % slides.length);
 
   return (
-    <section id="projects" aria-labelledby="current-title" className="scallop wash-sky grain py-24 lg:py-32">
+    <section
+      id="projects"
+      aria-labelledby="current-title"
+      className="scallop wash-sky grain py-24 lg:py-32"
+    >
       <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-16">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7" data-fx="card">
           <div
             role="group"
             aria-roledescription="carousel"
@@ -28,14 +33,23 @@ export function CurrentProject() {
             }}
             className="rounded-[2rem] bg-surface-paper p-3 shadow-snap"
           >
-            <div data-cursor="view" className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-sky">
+            <div
+              data-cursor="view"
+              className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-sky"
+            >
               {slides.map((s, i) => (
                 <div
                   key={s.photo}
                   aria-hidden={i !== index}
                   className={`absolute inset-0 transition-opacity duration-500 ease-entrance ${i === index ? "opacity-100" : "opacity-0"}`}
                 >
-                  <Photo name={s.photo} fill sizes="(min-width: 1024px) 52vw, 94vw" className="h-full w-full" priority={i === 0} />
+                  <Photo
+                    name={s.photo}
+                    fill
+                    sizes="(min-width: 1024px) 52vw, 94vw"
+                    className="h-full w-full"
+                    priority={i === 0}
+                  />
                 </div>
               ))}
             </div>
@@ -47,10 +61,20 @@ export function CurrentProject() {
                 </span>
               </p>
               <div className="flex gap-2">
-                <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="grid h-11 w-11 place-items-center rounded-full bg-sky text-lg transition-colors hover:bg-sky-deep">
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  aria-label="Previous photo"
+                  className="grid h-11 w-11 place-items-center rounded-full bg-sky text-lg transition-colors hover:bg-sky-deep"
+                >
                   ‹
                 </button>
-                <button type="button" onClick={() => go(1)} aria-label="Next photo" className="grid h-11 w-11 place-items-center rounded-full bg-sky text-lg transition-colors hover:bg-sky-deep">
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label="Next photo"
+                  className="grid h-11 w-11 place-items-center rounded-full bg-sky text-lg transition-colors hover:bg-sky-deep"
+                >
                   ›
                 </button>
               </div>
@@ -65,7 +89,13 @@ export function CurrentProject() {
                     aria-current={i === index}
                     className={`relative block aspect-square w-full overflow-hidden rounded-xl ring-2 transition ${i === index ? "ring-accent" : "ring-transparent opacity-70 hover:opacity-100"}`}
                   >
-                    <Photo name={s.photo} fill sizes="6rem" className="h-full w-full" alt="" />
+                    <Photo
+                      name={s.photo}
+                      fill
+                      sizes="6rem"
+                      className="h-full w-full"
+                      alt=""
+                    />
                   </button>
                 </li>
               ))}
@@ -79,8 +109,20 @@ export function CurrentProject() {
               <T v={current.label} />
             </p>
           </Reveal>
-          <h2 id="current-title" className="mt-3 font-display text-display tracking-[-0.03em]">
-            <T v={current.title} render={(s) => <SplitText text={s} trail={<span className="text-accent">.</span>} />} />
+          <h2
+            data-fx="heading"
+            id="current-title"
+            className="mt-3 font-display text-display tracking-[-0.03em]"
+          >
+            <T
+              v={current.title}
+              render={(s) => (
+                <SplitText
+                  text={s}
+                  trail={<span className="text-accent">.</span>}
+                />
+              )}
+            />
           </h2>
           <div className="mt-6 space-y-4 text-body text-muted">
             {current.paragraphs.map((p, i) => (

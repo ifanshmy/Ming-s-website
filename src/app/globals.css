@@ -24,6 +24,8 @@
   --raw-haze-300: #cfc4e6;
   --raw-berry-600: #952c5e;
   --raw-berry-300: #f4b6cf;
+  --raw-violet-700: #5a3e9e;
+  --raw-teal-700: #1f6b73;
 
   /* Tier 2 - roles */
   --background: var(--raw-paper-50);
@@ -171,12 +173,6 @@ html[data-lang="en"] .lang-note { display: none; }
   border: 1px solid color-mix(in oklab, var(--raw-white) 22%, transparent);
 }
 
-/* Reading progress line under the menu */
-.progress-line {
-  background: linear-gradient(90deg, var(--sky-deep), var(--lilac-deep), var(--blush-deep), var(--butter-deep));
-  transform-origin: left;
-}
-
 /* Custom cursor: a berry sparkle with a soft pastel ring */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
 html.has-cursor :is(input, textarea) { cursor: text !important; }
@@ -217,6 +213,7 @@ html.has-cursor[data-cursor-on] .cursor-layer { opacity: 1; }
 .wash-blush { background: linear-gradient(170deg, var(--blush) 0%, var(--butter) 120%); }
 .wash-mint { background: linear-gradient(160deg, var(--mint) 0%, var(--sky) 110%); }
 .wash-butter { background: linear-gradient(165deg, var(--butter) 0%, var(--blush) 120%); }
+.wash-light { background: linear-gradient(180deg, var(--background) 0%, color-mix(in oklab, var(--lilac) 35%, var(--background)) 100%); }
 .wash-lilac { background: linear-gradient(170deg, var(--lilac) 0%, var(--blush) 130%); }
 
 /* Paper grain over the washes (very light, decorative) */
@@ -289,7 +286,27 @@ dialog::backdrop { background: color-mix(in oklab, var(--surface-dark) 72%, tran
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .snapshot { transform: none; }
+  .morph, .wander { animation: none; }
 }
+
+/* Big title: each letter slowly changes shape (Fraunces weight + softness) and colour, in a wave */
+@keyframes morph {
+  0%, 100% { font-variation-settings: "SOFT" 0, "wght" 400; color: var(--foreground); }
+  25% { font-variation-settings: "SOFT" 100, "wght" 720; color: var(--accent); }
+  50% { font-variation-settings: "SOFT" 60, "wght" 560; color: var(--raw-violet-700); }
+  75% { font-variation-settings: "SOFT" 100, "wght" 650; color: var(--raw-teal-700); }
+}
+.morph { animation: morph 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.22s); }
+.morph-late { animation-delay: calc(var(--i) * 0.22s + 0.9s); }
+
+/* "Currently" badge wanders gently around the photo */
+@keyframes wander {
+  0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+  25% { transform: translate(22px, -26px) rotate(1.5deg); }
+  50% { transform: translate(48px, -8px) rotate(-1deg); }
+  75% { transform: translate(18px, 16px) rotate(2deg); }
+}
+.wander { animation: wander 11s ease-in-out infinite; }
 
 /* Music button bars */
 @keyframes eq { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1); } }

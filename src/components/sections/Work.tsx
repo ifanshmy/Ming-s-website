@@ -33,6 +33,7 @@ export function Work() {
               </p>
             </Reveal>
             <h2
+              data-fx="heading"
               id="work-title"
               className="mt-3 font-display text-display tracking-[-0.03em]"
             >
@@ -57,42 +58,44 @@ export function Work() {
         <ul className="mt-14 grid gap-6 md:grid-cols-3">
           {course.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 0.08}>
-              <Tilt>
-                <Link
-                  href={`/work/${p.slug}/`}
-                  data-cursor="view"
-                  className={`group flex h-full flex-col rounded-[2rem] p-3 shadow-snap ${tintBg[p.tint]}`}
-                >
-                  <div
-                    className={`relative aspect-[4/3] overflow-hidden rounded-[1.5rem] ${p.coverFit === "contain" ? "bg-surface-paper" : ""}`}
+              <div data-fx="card" className="h-full">
+                <Tilt>
+                  <Link
+                    href={`/work/${p.slug}/`}
+                    data-cursor="view"
+                    className={`group flex h-full flex-col rounded-[2rem] p-3 shadow-snap ${tintBg[p.tint]}`}
                   >
-                    <Photo
-                      name={p.cover}
-                      fill
-                      sizes="(min-width: 768px) 30vw, 100vw"
-                      className={`h-full w-full ${p.coverFit === "contain" ? "!bg-transparent" : ""}`}
-                      imgClassName={`transition-transform duration-700 ease-entrance group-hover:scale-[1.04] ${p.coverFit === "contain" ? "!object-contain p-5" : ""}`}
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col px-3 pt-6 pb-4">
-                    <p className="text-sm font-semibold text-accent">
-                      <T v={p.kicker} />
-                    </p>
-                    <h3 className="mt-2 font-display text-2xl tracking-[-0.02em]">
-                      {p.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      <T v={p.summary} />
-                    </p>
-                    <p className="mt-auto pt-6">
-                      <span className="glass inline-flex rounded-full px-3 py-1.5 text-xs font-semibold">
-                        <T v={p.metrics[0].label} />:{" "}
-                        <T v={p.metrics[0].value} />
-                      </span>
-                    </p>
-                  </div>
-                </Link>
-              </Tilt>
+                    <div
+                      className={`relative aspect-[4/3] overflow-hidden rounded-[1.5rem] ${p.coverFit === "contain" ? "bg-surface-paper" : ""}`}
+                    >
+                      <Photo
+                        name={p.cover}
+                        fill
+                        sizes="(min-width: 768px) 30vw, 100vw"
+                        className={`h-full w-full ${p.coverFit === "contain" ? "!bg-transparent" : ""}`}
+                        imgClassName={`transition-transform duration-700 ease-entrance group-hover:scale-[1.04] ${p.coverFit === "contain" ? "!object-contain p-5" : ""}`}
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col px-3 pt-6 pb-4">
+                      <p className="text-sm font-semibold text-accent">
+                        <T v={p.kicker} />
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl tracking-[-0.02em]">
+                        {p.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted">
+                        <T v={p.summary} />
+                      </p>
+                      <p className="mt-auto pt-6">
+                        <span className="glass inline-flex rounded-full px-3 py-1.5 text-xs font-semibold">
+                          <T v={p.metrics[0].label} />:{" "}
+                          <T v={p.metrics[0].value} />
+                        </span>
+                      </p>
+                    </div>
+                  </Link>
+                </Tilt>
+              </div>
             </Reveal>
           ))}
         </ul>
