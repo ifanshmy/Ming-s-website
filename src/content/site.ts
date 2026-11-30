@@ -41,7 +41,6 @@ export const hero = {
     { value: "ASEAN", label: "Finalist, Sunway University" },
   ],
   portrait: "ming-portrait" as PhotoName,
-  inset: "ming-tea-hills" as PhotoName,
 };
 
 export const about = {
@@ -54,7 +53,7 @@ export const about = {
     "I also love meeting people from different backgrounds. Conversations, collaborations and shared experiences have shaped me just as much as technical knowledge has.",
   ],
   signoff: "Still learning. Still improving. Still becoming.",
-  photos: ["ming-kebaya", "ming-thumbs-up"] as PhotoName[],
+  photos: ["ming-kebaya", "ming-tea-hills", "ming-thumbs-up"] as PhotoName[],
   stats: [
     { value: "4", label: "engineering projects" },
     { value: "3", label: "podiums & finals" },
@@ -74,6 +73,8 @@ export type Project = {
   role: string;
   summary: string;
   cover: PhotoName;
+  /** "contain" = drawing on a white background, shown whole on a white card. Default fills the frame. */
+  coverFit?: "contain";
   tags: string[];
   updated: string; // ISO date
   metrics: { label: string; value: string }[];
@@ -122,6 +123,7 @@ export const projects: Project[] = [
     summary:
       "A climbing robot concept for high-risk pipeline maintenance. We iterated the mechanical grips in 3D CAD and checked them with FEA under vertical loads.",
     cover: "pipe-robot",
+    coverFit: "contain",
     tags: ["CAD", "FEA", "Mechanisms"],
     updated: "2025-01-15",
     metrics: [{ label: "Design stage", value: "Concept" }], // TODO: real figure (e.g. pipe diameter range, payload)
@@ -135,6 +137,7 @@ export const projects: Project[] = [
     summary:
       "A lightweight double helical gear-shaft system that lifts 50 kg over 20 m in 60 seconds, validated with static and dynamic FEA. It won first place at the faculty's MIKEF 2025.",
     cover: "gearbox-housing",
+    coverFit: "contain",
     tags: ["Gear design", "FEA", "Housing design"],
     updated: "2025-06-01",
     metrics: [

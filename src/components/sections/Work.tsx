@@ -74,23 +74,29 @@ export function Work() {
           {rest.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 0.08} className="transition-opacity duration-300 ease-entrance group-hover/list:opacity-40 hover:!opacity-100 focus-within:!opacity-100">
               <Link href={`/work/${p.slug}/`} className="group block">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-background ring-1 ring-border-muted">
+                <div
+                  className={`relative aspect-[4/3] overflow-hidden rounded-[1.5rem] ${
+                    p.coverFit === "contain" ? "bg-surface-paper ring-1 ring-inset ring-border-muted" : ""
+                  }`}
+                >
                   <Photo
                     name={p.cover}
                     fill
                     sizes="(min-width: 768px) 30vw, 100vw"
-                    className="h-full w-full !bg-background"
-                    imgClassName="!object-contain p-6 transition-transform duration-700 ease-entrance group-hover:scale-[1.05]"
+                    className={`h-full w-full ${p.coverFit === "contain" ? "!bg-transparent" : ""}`}
+                    imgClassName={`transition-transform duration-700 ease-entrance group-hover:scale-[1.04] ${
+                      p.coverFit === "contain" ? "!object-contain p-5" : ""
+                    }`}
                   />
-                  <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold">
-                    {p.metrics[0].value} · {p.metrics[0].label}
-                  </span>
                 </div>
                 <p className="eyebrow mt-6 text-accent">{p.kicker}</p>
                 <h3 className="mt-2 font-display text-2xl tracking-[-0.02em] transition-colors duration-150 ease-entrance group-hover:text-accent">
                   {p.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{p.summary}</p>
+                <p className="mt-5 inline-flex rounded-full bg-surface-blush px-3 py-1 text-xs font-semibold">
+                  {p.metrics[0].value} · {p.metrics[0].label}
+                </p>
               </Link>
             </Reveal>
           ))}

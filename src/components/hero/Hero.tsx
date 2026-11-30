@@ -62,29 +62,25 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[26rem] lg:col-span-5 lg:mx-0 lg:ml-auto">
+        <div className="mx-auto w-full max-w-[28rem] lg:col-span-5 lg:col-start-8 lg:mx-0 lg:max-w-none">
           <Reveal delay={0.3} distance="2rem">
-            <div className="arch relative aspect-[4/5] bg-surface-blush">
-              <Photo
-                name={hero.portrait}
-                fill
-                priority
-                sizes="(min-width: 1024px) 30vw, 90vw"
-                className="h-full w-full"
-                imgClassName="object-[50%_20%]"
-                alt="Portrait of Wong Ming Hui"
-              />
-            </div>
-          </Reveal>
-          <Reveal delay={0.6} className="absolute -bottom-8 -left-6 w-[42%] sm:-left-12">
-            <div className="arch aspect-[3/4] border-[6px] border-background shadow-[0_20px_50px_-20px_rgb(43_33_48/0.35)]">
-              <Photo name={hero.inset} fill sizes="12rem" className="h-full w-full" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.9} className="absolute -right-2 top-10 sm:-right-6">
-            <p className="max-w-[11rem] rotate-3 rounded-2xl bg-background px-4 py-3 font-display text-sm italic leading-snug shadow-[0_12px_30px_-16px_rgb(43_33_48/0.4)]">
-              “{site.quote}”
-            </p>
+            <figure>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-surface-blush">
+                <Photo
+                  name={hero.portrait}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 36vw, 92vw"
+                  className="h-full w-full"
+                  imgClassName="object-[50%_18%]"
+                  alt="Portrait of Wong Ming Hui"
+                />
+              </div>
+              <figcaption className="mt-5 flex items-baseline justify-between gap-6 border-t border-border-muted pt-4">
+                <span className="font-display text-lg italic leading-snug">“{site.quote}”</span>
+                <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.18em] text-muted">{site.location}</span>
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
       </div>

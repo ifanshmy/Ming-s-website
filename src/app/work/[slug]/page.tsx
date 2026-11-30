@@ -22,10 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.title,
     description: p.summary,
     alternates: { canonical: `/work/${p.slug}/` },
-    openGraph: { images: [`${p.cover ? `/photos/${p.cover}-1600.webp` : ""}`] },
+    openGraph: { images: [`/photos/${p.cover}-1600.webp`] },
   };
 }
 
+/**
+ * Layout: one 12-column grid shared by the header, cover and body, so every
+ * left edge lines up. Sidebar (cols 1-3, sticky) holds the facts; the story
+ * column (cols 4-12) holds text at a readable width and full-width images.
+ */
 export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
   const i = projects.findIndex((x) => x.slug === slug);
@@ -33,64 +38,118 @@ export default async function CaseStudy({ params }: Props) {
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
   const Body = caseStudies[slug];
+  const contain = p.coverFit === "contain";
 
   return (
-    <article>
-      <header className="mx-auto max-w-[90rem] px-5 pt-32 pb-14 sm:px-8 lg:px-16 lg:pt-44">
-        <Reveal>
-          <Link href="/#work" className="text-sm font-semibold text-muted hover:text-accent">← All work</Link>
-          <p className="eyebrow mt-10 text-accent">{p.kicker} · {p.year}</p>
-        </Reveal>
-        <h1 className="mt-5 max-w-[60rem] font-display text-display tracking-[-0.03em]">
-          <SplitText text={p.title} trail={<span className="text-accent">.</span>} />
-        </h1>
-        <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <Reveal delay={0.2} className="lg:col-span-6">
-            <p className="text-lead text-muted">{p.summary}</p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {p.tags.map((t) => (
-                <li key={t} className="rounded-full bg-surface-blush px-3 py-1 text-xs font-semibold">{t}</li>
-              ))}
-            </ul>
+    <>
+      <article className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-16">
+        <header className="pt-28 pb-12 lg:pt-40 lg:pb-16">
+          <Reveal>
+            <Link
+              href="/#work"
+              className="text-sm font-semibold text-muted hover:text-accent"
+            >
+              ← All work
+            </Link>
+            <p className="eyebrow mt-10 text-accent">
+              {p.kicker} · {p.year}
+            </p>
           </Reveal>
-          <Reveal delay={0.3} className="lg:col-span-5 lg:col-start-8">
-            <dl className="grid grid-cols-2 gap-6 border-t border-border-muted pt-6">
-              <div className="col-span-2 flex flex-col-reverse">
-                <dt className="eyebrow mt-1 text-muted">My role</dt>
-                <dd className="font-semibold">{p.role}</dd>
+          <h1 className="mt-5 max-w-[56rem] font-display text-display tracking-[-0.03em]">
+            <SplitText
+              text={p.title}
+              trail={<span className="text-accent">.</span>}
+            />
+          </h1>
+          <Reveal delay={0.2}>
+            <p className="mt-8 max-w-[42rem] text-lead text-muted">
+              {p.summary}
+            </p>
+          </Reveal>
+        </header>
+
+        <Reveal>
+          <div
+            className={`relative aspect-[16/9] overflow-hidden rounded-[2rem] ${
+              contain
+                ? "bg-surface-paper ring-1 ring-inset ring-border-muted"
+                : ""
+            }`}
+          >
+            <Photo
+              name={p.cover}
+              fill
+              priority
+              sizes="(min-width: 1440px) 84rem, 100vw"
+              className={`h-full w-full ${contain ? "!bg-transparent" : ""}`}
+              imgClassName={contain ? "!object-contain p-6 sm:p-12" : ""}
+            />
+          </div>
+        </Reveal>
+
+        <div className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
+          <aside className="lg:col-span-3" aria-label="Project facts">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-[1.5rem] bg-surface-blush p-6 sm:grid-cols-3 lg:sticky lg:top-28 lg:grid-cols-1">
+              <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+                <dt className="eyebrow text-accent">My role</dt>
+                <dd className="mt-2 text-sm font-semibold leading-snug">
+                  {p.role}
+                </dd>
               </div>
               {p.metrics.map((m) => (
-                <div key={m.label} className="flex flex-col-reverse">
-                  <dt className="mt-1 text-xs text-muted">{m.label}</dt>
-                  <dd className="font-display text-4xl tracking-[-0.05em]">{m.value}</dd>
+                <div
+                  key={m.label}
+                  className="flex flex-col-reverse border-t border-foreground/10 pt-5"
+                >
+                  <dt className="mt-1 text-xs leading-snug text-muted">
+                    {m.label}
+                  </dt>
+                  <dd className="font-display text-3xl tracking-[-0.05em]">
+                    {m.value}
+                  </dd>
                 </div>
               ))}
+              <div className="col-span-2 border-t border-foreground/10 pt-5 sm:col-span-3 lg:col-span-1">
+                <dt className="eyebrow text-accent">Built with</dt>
+                <dd className="mt-3 flex flex-wrap gap-2">
+                  {p.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-background px-3 py-1 text-xs font-semibold"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </dd>
+              </div>
             </dl>
-          </Reveal>
-        </div>
-      </header>
+          </aside>
 
-      <Reveal className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-16">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-surface-lilac">
-          <Photo name={p.cover} fill priority sizes="(min-width: 1440px) 84rem, 100vw" className="h-full w-full !bg-surface-lilac" imgClassName={p.slug === "snapwatt" ? "" : "!object-contain p-6 sm:p-10"} />
+          <div className="prose-case lg:col-span-9 lg:pl-8">
+            <Body />
+          </div>
         </div>
-      </Reveal>
-
-      <div className="prose-case mx-auto max-w-[45rem] px-5 py-20 sm:px-8">
-        <Body />
-      </div>
+      </article>
 
       <nav aria-label="Next project" className="bg-surface-blush">
-        <Link href={`/work/${next.slug}/`} className="group mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
+        <Link
+          href={`/work/${next.slug}/`}
+          className="group mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-6 px-5 py-16 sm:px-8 lg:px-16 lg:py-24"
+        >
           <span>
             <span className="eyebrow text-accent">Next project</span>
             <span className="mt-4 block font-display text-display italic tracking-[-0.03em] transition-colors duration-150 ease-entrance group-hover:text-accent">
               {next.title}
             </span>
           </span>
-          <span aria-hidden className="font-display text-display transition-transform duration-[250ms] ease-plate group-hover:translate-x-3">→</span>
+          <span
+            aria-hidden
+            className="font-display text-display transition-transform duration-[250ms] ease-plate group-hover:translate-x-3"
+          >
+            →
+          </span>
         </Link>
       </nav>
-    </article>
+    </>
   );
 }

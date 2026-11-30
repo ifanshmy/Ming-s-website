@@ -2,25 +2,25 @@ import { about } from "@/content/site";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
-import { Parallax } from "@/components/motion/Parallax";
 
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative overflow-x-clip bg-surface-blush py-24 lg:py-36">
       <div className="mx-auto grid max-w-[90rem] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-16">
-        <div className="relative order-2 lg:order-1 lg:col-span-5">
-          <div className="relative mx-auto max-w-[24rem] lg:mx-0">
-            <Parallax travel={20}>
-              <div className="arch aspect-[3/4]">
-                <Photo name={about.photos[0]} fill sizes="(min-width: 1024px) 28vw, 80vw" className="h-full w-full" />
+        <div className="order-2 lg:order-1 lg:col-span-5 lg:self-start lg:sticky lg:top-28">
+          <Reveal>
+            <div className="grid aspect-[4/5] grid-cols-2 grid-rows-2 gap-3 sm:gap-4">
+              <div className="relative row-span-2 overflow-hidden rounded-[1.5rem]">
+                <Photo name={about.photos[0]} fill sizes="(min-width: 1024px) 20vw, 46vw" className="h-full w-full" />
               </div>
-            </Parallax>
-            <Parallax travel={60} className="absolute -right-6 -bottom-10 w-[48%] sm:-right-16">
-              <div className="arch aspect-[3/4] border-[6px] border-surface-blush">
-                <Photo name={about.photos[1]} fill sizes="14rem" className="h-full w-full" />
+              <div className="relative overflow-hidden rounded-[1.5rem]">
+                <Photo name={about.photos[1]} fill sizes="(min-width: 1024px) 20vw, 46vw" className="h-full w-full" imgClassName="object-[50%_30%]" />
               </div>
-            </Parallax>
-          </div>
+              <div className="relative overflow-hidden rounded-[1.5rem]">
+                <Photo name={about.photos[2]} fill sizes="(min-width: 1024px) 20vw, 46vw" className="h-full w-full" imgClassName="object-[50%_25%]" />
+              </div>
+            </div>
+          </Reveal>
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">

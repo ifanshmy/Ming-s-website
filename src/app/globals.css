@@ -3,6 +3,7 @@
 :root {
   /* Tier 1 - raw values: the ONLY place literal colours appear (mirrored in site.og) */
   --raw-cream-50: #fbf7f4;
+  --raw-paper-0: #ffffff;
   --raw-blush-100: #f6e7e8;
   --raw-lilac-100: #eee8f6;
   --raw-petal-200: #f0b9ca;
@@ -19,6 +20,7 @@
   --surface-blush: var(--raw-blush-100);
   --surface-lilac: var(--raw-lilac-100);
   --surface-dark: var(--raw-plum-900);
+  --surface-paper: var(--raw-paper-0);
   --on-dark: var(--raw-cream-50);
   --on-dark-muted: var(--raw-mist-300);
   --border-muted: var(--raw-line-200);
@@ -38,6 +40,7 @@
   --color-surface-blush: var(--surface-blush);
   --color-surface-lilac: var(--surface-lilac);
   --color-surface-dark: var(--surface-dark);
+  --color-surface-paper: var(--surface-paper);
   --color-on-dark: var(--on-dark);
   --color-on-dark-muted: var(--on-dark-muted);
   --color-border-muted: var(--border-muted);
@@ -99,13 +102,16 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Long-form copy for case studies and the journal */
 .prose-case { @apply text-body text-foreground; }
+.prose-case > :is(p, h2, h3, ul, blockquote) { max-width: 46rem; }
+.prose-case > p, .prose-case > ul { font-size: 1.0625rem; }
 .prose-case > * + * { margin-top: 1.25rem; }
 .prose-case h2 {
   @apply font-display text-heading tracking-tight;
-  margin-top: 4.5rem;
+  margin-top: 4rem;
   margin-bottom: 1.25rem;
 }
 .prose-case h2::after { content: "."; color: var(--accent); }
+.prose-case > h2:first-child { margin-top: 0; }
 .prose-case h3 { @apply font-display text-xl; margin-top: 2.5rem; }
 .prose-case p { @apply text-muted; }
 .prose-case p strong { @apply text-foreground font-semibold; }
