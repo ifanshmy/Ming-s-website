@@ -36,13 +36,14 @@ export const site = {
     { label: l("Contact", "Hubungi", "联系"), href: "/#contact" },
   ],
   // OG images and icons cannot read CSS variables: mirror the Tier 1 raw tokens here.
-  og: { ground: "#fcfaff", ink: "#2b2342", accent: "#a3366a", soft: "#f7c6d6", lilac: "#ede6fb", blush: "#fce4ec" },
+  og: { ground: "#fbf8ff", ink: "#2b2342", accent: "#952c5e", soft: "#f5adc6", lilac: "#e4d8fb", blush: "#fbd5e2" },
 };
 
 /** Shared interface words. */
 export const ui = {
   menu: l("Menu", "Menu", "菜单"),
   close: l("Close", "Tutup", "关闭"),
+  backToTop: l("Back to top", "Kembali ke atas", "回到顶部"),
   backHome: l("← Back to home", "← Kembali ke laman utama", "← 返回首页"),
   myRole: l("My role", "Peranan saya", "我的角色"),
   builtWith: l("Built with", "Dibina dengan", "使用技术"),
@@ -65,21 +66,17 @@ export const hero = {
   workCta: l("See my work", "Lihat hasil kerja saya", "查看我的作品"),
   helloCta: l("Say hello", "Tegur saya", "打个招呼"),
   photo: "ming-kebaya" as PhotoName,
-  /** Shown as passport stamps */
+  /** "Currently" glass badge on the hero photo */
+  now: {
+    label: l("Currently", "Kini", "目前"),
+    text: l("Assistant Researcher, Things Sentral", "Pembantu Penyelidik, Things Sentral", "Things Sentral 助理研究员"),
+  },
+  /** Glass achievement cards under the buttons */
   proof: [
-    { value: l("1st", "Johan", "冠军"), label: same("MIKEF 2025") },
-    { value: l("2nd", "Naib Johan", "亚军"), label: l("6th Sustainability Challenge", "Cabaran Kelestarian ke-6", "第六届可持续发展挑战赛") },
-    { value: l("ASEAN", "ASEAN", "东盟"), label: l("Finalist, Sunway University", "Finalis, Universiti Sunway", "双威大学决赛入围") },
-  ],
-  ribbon: [
-    l("circuits", "litar", "电路"),
-    l("CAD", "CAD", "CAD"),
-    l("cloud dashboards", "papan pemuka awan", "云端仪表板"),
-    l("3D printing", "cetakan 3D", "3D 打印"),
-    l("workshops", "bengkel", "工作坊"),
-    l("solo travel", "kembara solo", "独自旅行"),
-    l("photography", "fotografi", "摄影"),
-  ],
+    { icon: "trophy", value: l("1st place", "Johan", "冠军"), label: same("MIKEF 2025") },
+    { icon: "medal", value: l("2nd prize", "Naib Johan", "亚军"), label: l("6th Sustainability Challenge", "Cabaran Kelestarian ke-6", "第六届可持续发展挑战赛") },
+    { icon: "globe", value: l("ASEAN finalist", "Finalis ASEAN", "东盟决赛入围"), label: l("Sunway University", "Universiti Sunway", "双威大学") },
+  ] as { icon: "trophy" | "medal" | "globe"; value: L; label: L }[],
 };
 
 /** Wix "Our Projects" slideshow + the "I am currently serving..." text. */

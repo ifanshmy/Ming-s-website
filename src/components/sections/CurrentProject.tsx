@@ -15,7 +15,7 @@ export function CurrentProject() {
   const go = (d: number) => setIndex((i) => (i + d + slides.length) % slides.length);
 
   return (
-    <section id="projects" aria-labelledby="current-title" className="wash-sky grain relative pt-28 pb-24 lg:pt-36 lg:pb-32">
+    <section id="projects" aria-labelledby="current-title" className="scallop wash-sky grain py-24 lg:py-32">
       <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-16">
         <div className="lg:col-span-7">
           <div

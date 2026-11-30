@@ -1,91 +1,187 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import { site, ui } from "@/content/site";
 import { T } from "@/lib/i18n";
 import { LangSwitch, SoundToggle } from "@/components/Controls";
 
+const sectionIds = site.nav.map((n) => n.href.split("#")[1]).filter(Boolean);
+
+/**
+ * Floating glass menu. A pill slides under the section you are reading,
+ * a pastel line shows reading progress, and a back-to-top button with a
+ * progress ring appears once you scroll.
+ */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
   const menu = useRef<HTMLDialogElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
   const lenis = useLenis();
+  const pathname = usePathname();
 
+  // scroll state, progress and which nav section is on screen
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      setScrolled(scrollY > 24);
+      setProgress(max > 0 ? Math.min(1, scrollY / max) : 0);
+      if (pathname !== "/") return setActive(null);
+      // the last nav section whose top has passed 40% of the screen, until the next nav section
+      let current: string | null = null;
+      let best = -Infinity;
+      for (const id of sectionIds) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= innerHeight * 0.4 && top > best) {
+          best = top;
+          current = id;
+        }
+      }
+      // sections that are not in the menu (data-nav-off) clear the highlight
+      if (current) {
+        const cur = document.getElementById(current)!;
+        document.querySelectorAll<HTMLElement>("[data-nav-off]").forEach((off) => {
+          const after = cur.compareDocumentPosition(off) & Node.DOCUMENT_POSITION_FOLLOWING;
+          if (after && off.getBoundingClientRect().top <= innerHeight * 0.4) current = null;
+        });
+      }
+      setActive(current);
+    };
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  // move the pill under the active link
+  useEffect(() => {
+    const ul = list.current;
+    const link = active && pathname === "/" ? ul?.querySelector<HTMLElement>(`[data-id="${active}"]`) : null;
+    if (!ul || !link) return setPill(null);
+    const a = ul.getBoundingClientRect();
+    const b = link.getBoundingClientRect();
+    setPill({ left: b.left - a.left, width: b.width });
+  }, [active, pathname]);
 
   const openMenu = () => {
     menu.current?.showModal();
     lenis?.stop();
   };
   const closeMenu = () => menu.current?.close();
+  const toTop = () => (lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: "smooth" }));
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ease-entrance ${
-        scrolled ? "border-b border-border-muted bg-background" : "border-b border-transparent"
-      }`}
-    >
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-background">
-        Skip to content
-      </a>
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-16">
-        <Link href="/" className="font-display text-2xl italic tracking-tight">
-          {site.firstName}
-          <span className="not-italic text-accent">.</span>
-        </Link>
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-background">
+          Skip to content
+        </a>
+        <nav
+          aria-label="Main"
+          className={`glass relative mx-auto flex h-14 max-w-[84rem] items-center justify-between overflow-hidden rounded-full pl-5 pr-2 transition-[box-shadow,background-color] duration-300 sm:pl-6 lg:h-16 ${
+            scrolled ? "" : "!shadow-none"
+          }`}
+        >
+          <Link href="/" className="font-display text-xl italic tracking-tight sm:text-2xl">
+            {site.firstName}
+            <span className="not-italic text-accent">.</span>
+          </Link>
 
-        <ul className="hidden items-center gap-7 text-sm font-semibold lg:flex">
-          {site.nav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="relative py-2 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-[250ms] after:ease-plate hover:text-accent hover:after:scale-x-100">
-                <T v={item.label} />
-              </Link>
-            </li>
-          ))}
-        </ul>
+          <ul ref={list} className="relative hidden items-center text-sm font-semibold lg:flex">
+            {pill && (
+              <span
+                aria-hidden
+                className="absolute inset-y-0 rounded-full bg-surface-paper shadow-snap transition-all duration-500 ease-entrance"
+                style={{ left: pill.left, width: pill.width }}
+              />
+            )}
+            {site.nav.map((item) => {
+              const id = item.href.split("#")[1];
+              const isActive = pathname === "/" && active === id;
+              return (
+                <li key={item.href} className="relative">
+                  <Link
+                    href={item.href}
+                    data-id={id}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`block rounded-full px-4 py-2 transition-colors duration-200 ${isActive ? "text-accent" : "hover:text-accent"}`}
+                  >
+                    <T v={item.label} />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <LangSwitch />
-          <SoundToggle />
-          <button type="button" onClick={openMenu} className="rounded-full px-3 py-2 text-sm font-semibold ring-1 ring-inset ring-border-muted lg:hidden" aria-haspopup="dialog">
-            <T v={ui.menu} />
-          </button>
-        </div>
-      </nav>
-
-      <dialog
-        ref={menu}
-        onClose={() => lenis?.start()}
-        aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-screen max-w-none wash-blush p-0 text-foreground"
-      >
-        <div className="flex h-full flex-col px-5 pb-10 sm:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <span className="font-display text-2xl italic">
-              {site.firstName}
-              <span className="not-italic text-accent">.</span>
-            </span>
-            <button type="button" onClick={closeMenu} autoFocus className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background">
-              <T v={ui.close} />
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <LangSwitch />
+            <SoundToggle />
+            <button type="button" onClick={openMenu} className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background lg:hidden" aria-haspopup="dialog">
+              <T v={ui.menu} />
             </button>
           </div>
-          <ul className="mt-10 grid gap-2">
-            {site.nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} onClick={closeMenu} className="font-display text-5xl italic tracking-tight hover:text-accent">
-                  <T v={item.label} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-auto font-display text-lg italic text-muted">“<T v={site.quote} />”</p>
-        </div>
-      </dialog>
-    </header>
+
+          {/* reading progress */}
+          <span aria-hidden className="progress-line absolute inset-x-6 bottom-0 h-[3px] rounded-full" style={{ transform: `scaleX(${progress})` }} />
+        </nav>
+
+        <dialog ref={menu} onClose={() => lenis?.start()} aria-label="Menu" className="m-0 h-dvh max-h-none w-screen max-w-none wash-hero p-0 text-foreground">
+          <div className="flex h-full flex-col px-5 pb-10 sm:px-8">
+            <div className="flex h-20 items-center justify-between">
+              <span className="font-display text-2xl italic">
+                {site.firstName}
+                <span className="not-italic text-accent">.</span>
+              </span>
+              <button type="button" onClick={closeMenu} autoFocus className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background">
+                <T v={ui.close} />
+              </button>
+            </div>
+            <ul className="mt-6 grid gap-3">
+              {site.nav.map((item, i) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={closeMenu}
+                    className={`glass flex items-center justify-between rounded-[1.5rem] px-6 py-5 font-display text-3xl italic tracking-tight hover:text-accent`}
+                  >
+                    <T v={item.label} />
+                    <span aria-hidden className={`h-3 w-3 rounded-full ${["bg-sky-deep", "bg-mint-deep", "bg-lilac-deep", "bg-butter-deep", "bg-blush-deep"][i % 5]}`} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto font-display text-lg italic text-muted">
+              “<T v={site.quote} />”
+            </p>
+          </div>
+        </dialog>
+      </header>
+
+      {/* back to top with progress ring */}
+      <button
+        type="button"
+        onClick={toTop}
+        aria-label={ui.backToTop.en}
+        tabIndex={progress > 0.08 ? 0 : -1}
+        aria-hidden={progress > 0.08 ? undefined : true}
+        className={`glass fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full transition duration-300 ease-entrance hover:-translate-y-0.5 ${
+          progress > 0.08 ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+        }`}
+      >
+        <svg aria-hidden viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90">
+          <circle cx="24" cy="24" r="21" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" pathLength={1} strokeDasharray={`${progress} 1`} />
+        </svg>
+        <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 19V5m-6 6 6-6 6 6" />
+        </svg>
+      </button>
+    </>
   );
 }

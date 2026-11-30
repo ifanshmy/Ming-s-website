@@ -84,7 +84,7 @@ export function Highlights() {
                   imgClassName="transition-transform duration-700 ease-entrance group-hover:scale-[1.05]"
                 />
               </div>
-              <figcaption className="mt-5">
+              <figcaption className="glass-dark relative z-10 -mt-14 mx-3 rounded-2xl px-4 py-3">
                 <span className="block font-display text-2xl italic">
                   <T v={h.title} />
                 </span>
