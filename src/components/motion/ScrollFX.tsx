@@ -27,6 +27,7 @@ function splitWords(el: HTMLElement): HTMLElement[] {
         const s = document.createElement("span");
         s.textContent = p;
         s.dataset.w = "";
+        s.className = "hover-word";
         frag.append(s);
         out.push(s);
       }
@@ -39,8 +40,7 @@ function splitWords(el: HTMLElement): HTMLElement[] {
 /**
  * Scroll-linked effects, declared with data attributes so components stay simple:
  *   data-fx="card"     rises, straightens and grows into place as it scrolls in
- *   data-fx="words"    each word lights up as you read down (server-rendered text only)
- *   data-fx="heading"  slides in from the side
+ *   data-fx="words"    words are split so each one reacts on hover (see .hover-word in CSS)
  *   data-fx="drift" data-speed="1.5"  floats at its own speed (parallax)
  * All off under prefers-reduced-motion.
  */
@@ -48,6 +48,8 @@ export function ScrollFX() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // Hover-only text: split paragraphs into words (works with or without motion)
+    document.querySelectorAll<HTMLElement>('[data-fx="words"]').forEach((el) => splitWords(el));
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('[data-fx="card"]').forEach((el, i) => {
@@ -55,21 +57,6 @@ export function ScrollFX() {
           el,
           { y: 90, rotate: i % 2 ? 2.5 : -2.5, scale: 0.92 },
           { y: 0, rotate: 0, scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 60%", scrub: 0.6 } },
-        );
-      });
-      gsap.utils.toArray<HTMLElement>('[data-fx="words"]').forEach((el) => {
-        const words = splitWords(el);
-        gsap.fromTo(
-          words,
-          { opacity: 0.18 },
-          { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: el, start: "top 88%", end: "bottom 55%", scrub: true } },
-        );
-      });
-      gsap.utils.toArray<HTMLElement>('[data-fx="heading"]').forEach((el, i) => {
-        gsap.fromTo(
-          el,
-          { x: i % 2 ? 70 : -70 },
-          { x: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 55%", scrub: 0.8 } },
         );
       });
       gsap.utils.toArray<HTMLElement>('[data-fx="drift"]').forEach((el) => {

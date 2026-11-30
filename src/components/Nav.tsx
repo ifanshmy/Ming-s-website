@@ -8,6 +8,9 @@ import { T } from "@/lib/i18n";
 import { LangSwitch, SoundToggle } from "@/components/Controls";
 
 const sectionIds = site.nav.map((n) => n.href.split("#")[1]).filter(Boolean);
+/** Sections that light up another menu item (course projects belong to Projects). */
+const alias: Record<string, string> = { work: "projects" };
+const watchIds = [...sectionIds, ...Object.keys(alias)];
 
 /**
  * Floating glass menu. A pill slides under the section you are reading,
@@ -34,11 +37,11 @@ export function Nav() {
       // the last nav section whose top has passed 40% of the screen, until the next nav section
       let current: string | null = null;
       let best = -Infinity;
-      for (const id of sectionIds) {
+      for (const id of watchIds) {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
         if (top !== undefined && top <= innerHeight * 0.4 && top > best) {
           best = top;
-          current = id;
+          current = alias[id] ?? id;
         }
       }
       // sections that are not in the menu (data-nav-off) clear the highlight

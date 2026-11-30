@@ -40,7 +40,6 @@ export function Lens() {
               </p>
             </Reveal>
             <h2
-              data-fx="heading"
               id="lens-title"
               className="mt-3 font-display text-display tracking-[-0.03em]"
             >

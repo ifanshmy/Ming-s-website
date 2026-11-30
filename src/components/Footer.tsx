@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { T } from "@/lib/i18n";
+import { SocialIcon } from "@/components/SocialIcon";
 
 export function Footer() {
   return (
@@ -20,11 +21,18 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-2">
             {site.socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noreferrer" className="hover:text-accent">
-                  {s.label}
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  className="glass grid h-11 w-11 place-items-center rounded-full transition duration-200 ease-entrance hover:-translate-y-0.5 hover:text-accent"
+                >
+                  <SocialIcon name={s.label} />
                 </a>
               </li>
             ))}

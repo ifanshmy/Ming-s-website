@@ -20,7 +20,6 @@ export function Work() {
   return (
     <section
       id="work"
-      data-nav-off=""
       aria-labelledby="work-title"
       className="scallop bg-background py-24 lg:py-32"
     >
@@ -33,7 +32,6 @@ export function Work() {
               </p>
             </Reveal>
             <h2
-              data-fx="heading"
               id="work-title"
               className="mt-3 font-display text-display tracking-[-0.03em]"
             >

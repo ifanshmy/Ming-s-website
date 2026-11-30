@@ -31,7 +31,7 @@ export function SplitText({ text, by = "words", delay = 0, once = true, preset =
     return (
       <motion.span
         key={key}
-        className={`inline-block ${unitClassName}`}
+        className={`su inline-block ${unitClassName}`}
         style={{ "--i": index } as React.CSSProperties}
         initial={reduce ? false : { opacity: 0, y }}
         animate={inView || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y }}

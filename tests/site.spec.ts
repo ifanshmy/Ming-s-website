@@ -96,11 +96,13 @@ test("language switch shows BM and Chinese, and remembers the choice", async ({ 
 test("music button toggles", async ({ page }) => {
   await page.goto("/");
   const btn = page.getByRole("button", { name: "Background music" });
-  await expect(btn).toHaveAttribute("aria-pressed", "false");
-  await btn.click();
+  // on by default; pressing turns it off (if the browser had not allowed audio yet, the first press starts it)
   await expect(btn).toHaveAttribute("aria-pressed", "true");
   await btn.click();
+  if ((await btn.getAttribute("aria-pressed")) === "true") await btn.click();
   await expect(btn).toHaveAttribute("aria-pressed", "false");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Background music" })).toHaveAttribute("aria-pressed", "false");
 });
 
 test("mouse wheel scrolls the page and back-to-top returns", async ({ page }) => {

@@ -1,5 +1,6 @@
 import { contact, site } from "@/content/site";
 import { T } from "@/lib/i18n";
+import { SocialIcon } from "@/components/SocialIcon";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
@@ -22,7 +23,6 @@ export function Contact() {
             </p>
           </Reveal>
           <h2
-            data-fx="heading"
             id="contact-title"
             className="mt-3 font-display text-display tracking-[-0.03em]"
           >
@@ -80,9 +80,11 @@ export function Contact() {
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-full border border-on-dark/25 px-4 py-2 transition-colors duration-150 ease-entrance hover:border-accent-soft hover:text-accent-soft"
+                      aria-label={s.label}
+                      title={s.label}
+                      className="grid h-12 w-12 place-items-center rounded-full border border-on-dark/25 transition duration-200 ease-entrance hover:-translate-y-0.5 hover:border-accent-soft hover:bg-accent-soft hover:text-foreground"
                     >
-                      {s.label}
+                      <SocialIcon name={s.label} />
                     </a>
                   ))}
                 </dd>

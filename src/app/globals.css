@@ -176,7 +176,9 @@ html[data-lang="en"] .lang-note { display: none; }
 /* Custom cursor: a berry sparkle with a soft pastel ring */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
 html.has-cursor :is(input, textarea) { cursor: text !important; }
-.cursor-layer { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity 200ms; }
+/* Next.js dev tools panel (dev only) keeps the normal cursor */
+html.has-cursor nextjs-portal { cursor: auto !important; }
+.cursor-layer { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; opacity: 0; transition: opacity 200ms; }
 html.has-cursor[data-cursor-on] .cursor-layer { opacity: 1; }
 .cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; will-change: transform; }
 .cursor-dot {
@@ -296,8 +298,20 @@ dialog::backdrop { background: color-mix(in oklab, var(--surface-dark) 72%, tran
   50% { font-variation-settings: "SOFT" 60, "wght" 560; color: var(--raw-violet-700); }
   75% { font-variation-settings: "SOFT" 100, "wght" 650; color: var(--raw-teal-700); }
 }
-.morph { animation: morph 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.22s); }
-.morph-late { animation-delay: calc(var(--i) * 0.22s + 0.9s); }
+/* the ripple only plays while the cursor is on the name */
+@media (prefers-reduced-motion: no-preference) {
+  h1:hover .morph { animation: morph 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
+  h1:hover .morph-late { animation-delay: calc(var(--i) * 0.12s + 0.45s); }
+}
+
+/* Hover text: words and heading letters lift and change colour under the cursor */
+.hover-word, h2 .su {
+  display: inline-block;
+  transition: color 250ms var(--ease-entrance), translate 250ms var(--ease-entrance);
+}
+.hover-word:hover { color: var(--accent); translate: 0 -2px; }
+h2 .su:hover { color: var(--accent); translate: 0 -0.06em; }
+.on-dark h2 .su:hover { color: var(--accent-soft); }
 
 /* "Currently" badge wanders gently around the photo */
 @keyframes wander {

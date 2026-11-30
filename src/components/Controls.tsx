@@ -46,42 +46,80 @@ export function LangSwitch({ className = "" }: { className?: string }) {
   );
 }
 
-/** Background music on/off. Always starts off; music begins only when the visitor presses it. */
+/**
+ * Background music, on by default. Browsers only allow sound after the visitor
+ * interacts, so it starts on their first click / tap / key press (or right away
+ * if the browser already allows it). Turning it off is remembered.
+ */
 export function SoundToggle({ className = "" }: { className?: string }) {
   const engine = useRef<Ambient | null>(null);
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(true);
 
-  useEffect(() => () => engine.current?.stop(), []);
+  useEffect(() => {
+    let wanted = true;
+    try {
+      wanted = localStorage.getItem("music") !== "off";
+    } catch {}
+    // reflect the saved choice after hydration (external storage -> state)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (!wanted) setOn(false);
+    if (!wanted) return;
+    engine.current ??= new Ambient();
+    const tryStart = () => engine.current?.start().catch(() => {});
+    void tryStart();
+    const onGesture = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.("[data-music-toggle]")) return;
+      void tryStart();
+      off();
+    };
+    const events = ["pointerdown", "keydown", "touchstart"] as const;
+    const off = () => events.forEach((t) => window.removeEventListener(t, onGesture, true));
+    events.forEach((t) => window.addEventListener(t, onGesture, true));
+    return () => {
+      off();
+      engine.current?.stop();
+    };
+  }, []);
 
   const toggle = async () => {
     engine.current ??= new Ambient();
-    if (on) {
+    const playing = engine.current.playing && engine.current.audible;
+    if (on && playing) {
       engine.current.stop();
       setOn(false);
+      try {
+        localStorage.setItem("music", "off");
+      } catch {}
     } else {
       await engine.current.start();
       setOn(true);
+      try {
+        localStorage.setItem("music", "on");
+      } catch {}
     }
   };
 
   return (
     <button
       type="button"
+      data-music-toggle=""
       onClick={toggle}
       aria-pressed={on}
       aria-label={ui.music}
       title={ui.music}
-      className={`group grid h-9 w-9 place-items-center rounded-full ring-1 ring-inset transition-colors ${on ? "bg-blush ring-blush-deep" : "ring-border-muted hover:ring-accent"} ${className}`}
+      className={`grid h-9 w-9 place-items-center rounded-full ring-1 ring-inset transition-colors ${on ? "bg-blush text-accent ring-blush-deep" : "text-muted ring-border-muted hover:ring-accent"} ${className}`}
     >
-      <span aria-hidden className="flex h-3.5 items-end gap-[3px]">
-        {[0.45, 1, 0.7].map((h, i) => (
-          <span
-            key={i}
-            className={`w-[3px] origin-bottom rounded-full ${on ? "bg-accent motion-safe:animate-[eq_1.1s_ease-in-out_infinite]" : "bg-muted"}`}
-            style={{ height: `${h * 100}%`, animationDelay: `${i * 0.18}s` }}
-          />
-        ))}
-      </span>
+      <svg aria-hidden viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" fillOpacity="0.15" />
+        {on ? (
+          <>
+            <path d="M15.5 9.2a4 4 0 0 1 0 5.6" className="motion-safe:animate-pulse" />
+            <path d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8" className="motion-safe:animate-pulse" style={{ animationDelay: "0.3s" }} />
+          </>
+        ) : (
+          <path d="m16 9.5 5 5m0-5-5 5" />
+        )}
+      </svg>
     </button>
   );
 }

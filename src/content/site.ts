@@ -27,12 +27,15 @@ export const site = {
     { label: "Instagram", href: "https://www.instagram.com/mh_ins18" },
     { label: "Facebook", href: "https://www.facebook.com/share/18tKWXrsrm/" },
     { label: "WhatsApp", href: "https://wa.me/60189081751" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ming-hui-wong-169399340/" },
   ],
+  // Same order as the sections down the home page
   nav: [
+    { label: l("About", "Tentang", "关于"), href: "/#about" },
     { label: l("Projects", "Projek", "项目"), href: "/#projects" },
     { label: l("Highlights", "Sorotan", "精彩时刻"), href: "/#highlights" },
-    { label: l("Lens", "Lensa", "镜头"), href: "/#lens" },
     { label: l("Journal", "Jurnal", "随笔"), href: "/#journal" },
+    { label: l("Lens", "Lensa", "镜头"), href: "/#lens" },
     { label: l("Contact", "Hubungi", "联系"), href: "/#contact" },
   ],
   // OG images and icons cannot read CSS variables: mirror the Tier 1 raw tokens here.

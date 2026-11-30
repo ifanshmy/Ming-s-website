@@ -36,7 +36,8 @@ export function Cursor() {
       // A modal <dialog> sits above everything: hand back the native cursor there
       root.classList.toggle("has-cursor", !document.querySelector("dialog[open]"));
       const t = (e.target as Element | null)?.closest?.("[data-cursor], a, button, input, textarea, select, summary, label");
-      const mode = !t ? "" : t.matches("input, textarea") ? "text" : t.getAttribute("data-cursor") || "link";
+      const devPanel = (e.target as Element | null)?.tagName === "NEXTJS-PORTAL";
+      const mode = devPanel ? "text" : !t ? "" : t.matches("input, textarea") ? "text" : t.getAttribute("data-cursor") || "link";
       r.dataset.mode = mode;
       d.dataset.mode = mode;
       if (!raf) raf = requestAnimationFrame(loop);

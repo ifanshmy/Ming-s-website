@@ -20,7 +20,6 @@ export function HighlightsIntro() {
             </p>
           </Reveal>
           <h2
-            data-fx="heading"
             id="hl-title"
             className="mt-3 font-display text-display tracking-[-0.03em]"
           >

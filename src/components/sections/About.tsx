@@ -11,7 +11,6 @@ export function About() {
   return (
     <section
       id="about"
-      data-nav-off=""
       aria-labelledby="about-title"
       className="scallop wash-blush grain overflow-x-clip py-24 lg:py-32"
     >
@@ -37,7 +36,6 @@ export function About() {
             </p>
           </Reveal>
           <h2
-            data-fx="heading"
             id="about-title"
             className="mt-3 font-display text-display tracking-[-0.03em]"
           >
@@ -68,7 +66,7 @@ export function About() {
 
           <Reveal delay={0.2}>
             <dl
-              data-fx="card"
+              
               className="mt-10 grid max-w-[40rem] grid-cols-3 gap-3"
             >
               {about.stats.map((s, i) => (

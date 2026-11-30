@@ -41,6 +41,10 @@ export class Ambient {
   private nextTime = 0;
   private step = 0;
   playing = false;
+  /** true once the browser actually lets audio run */
+  get audible() {
+    return this.ctx?.state === "running";
+  }
 
   private setup() {
     const ctx = new AudioContext();
