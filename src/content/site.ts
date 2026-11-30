@@ -55,6 +55,7 @@ export const ui = {
   readStory: l("Read the story", "Baca kisahnya", "阅读全文"),
   language: "Language",
   music: "Background music",
+  tapForMusic: l("Tap anywhere to play music", "Klik di mana-mana untuk memainkan muzik", "点击任意处播放音乐"),
 };
 
 /* ---------- Home ---------- */

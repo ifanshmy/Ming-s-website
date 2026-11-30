@@ -317,5 +317,8 @@ h2 .su:hover { color: var(--accent); translate: 0 -0.06em; }
 }
 .wander { animation: wander 11s ease-in-out infinite; }
 
+/* "Tap anywhere to play music" hint gently bobs */
+@keyframes hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
 /* Music button bars */
 @keyframes eq { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1); } }
