@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  /* Tier 1 - raw values: the ONLY place literal colours appear (mirrored in site.og) */
+  --raw-cream-50: #fbf7f4;
+  --raw-blush-100: #f6e7e8;
+  --raw-lilac-100: #eee8f6;
+  --raw-petal-200: #f0b9ca;
+  --raw-line-200: #eadcdd;
+  --raw-plum-900: #2b2130;
+  --raw-plum-600: #6a5a6e;
+  --raw-mist-300: #c9bccb;
+  --raw-rose-600: #a8456a;
+
+  /* Tier 2 - roles */
+  --background: var(--raw-cream-50);
+  --foreground: var(--raw-plum-900);
+  --muted: var(--raw-plum-600);
+  --surface-blush: var(--raw-blush-100);
+  --surface-lilac: var(--raw-lilac-100);
+  --surface-dark: var(--raw-plum-900);
+  --on-dark: var(--raw-cream-50);
+  --on-dark-muted: var(--raw-mist-300);
+  --border-muted: var(--raw-line-200);
+  --accent: var(--raw-rose-600);
+  --accent-soft: var(--raw-petal-200);
+
+  /* Signature canvas strokes */
+  --contour-a: var(--raw-petal-200);
+  --contour-b: var(--raw-mist-300);
+}
+
+/* Tier 3 - Tailwind theme, generated from the roles */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface-blush: var(--surface-blush);
+  --color-surface-lilac: var(--surface-lilac);
+  --color-surface-dark: var(--surface-dark);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-border-muted: var(--border-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
+
+  --text-impact: clamp(3.75rem, 11vw, 9.5rem);
+  --text-impact--line-height: 0.9;
+  --text-display: clamp(2.5rem, 6vw, 5rem);
+  --text-display--line-height: 0.98;
+  --text-heading: clamp(1.75rem, 3vw, 2.5rem);
+  --text-heading--line-height: 1.05;
+  --text-lead: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+  --ease-plate: cubic-bezier(0.33, 0, 0, 1);
+
+  --radius-arch: 999px 999px 1.5rem 1.5rem;
+}
+
+@custom-variant short (@media (max-height: 500px));
+
+html {
+  font-size: 16px;
+  scroll-padding-top: 5rem;
+}
+@media (min-width: 1280px) and (max-width: 1440px) {
+  html { font-size: 1.111111vw; }
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+  font-feature-settings: "ss01";
+}
+
+::selection { background: var(--accent-soft); color: var(--foreground); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+.eyebrow {
+  @apply text-eyebrow uppercase tracking-[0.18em] font-semibold;
+}
+
+/* Arched photo frame - the site's signature shape */
+.arch { border-radius: var(--radius-arch); overflow: hidden; }
+
+/* Long-form copy for case studies and the journal */
+.prose-case { @apply text-body text-foreground; }
+.prose-case > * + * { margin-top: 1.25rem; }
+.prose-case h2 {
+  @apply font-display text-heading tracking-tight;
+  margin-top: 4.5rem;
+  margin-bottom: 1.25rem;
+}
+.prose-case h2::after { content: "."; color: var(--accent); }
+.prose-case h3 { @apply font-display text-xl; margin-top: 2.5rem; }
+.prose-case p { @apply text-muted; }
+.prose-case p strong { @apply text-foreground font-semibold; }
+.prose-case a { @apply underline decoration-accent underline-offset-4 hover:text-accent; }
+.prose-case > ul { @apply list-none pl-0 text-muted; }
+.prose-case > ul > li { @apply relative pl-6; }
+.prose-case > ul > li + li { margin-top: 0.5rem; }
+.prose-case > ul > li::before {
+  content: "";
+  @apply absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-accent;
+}
+.prose-case blockquote {
+  @apply my-12 border-l-2 border-accent pl-6 font-display text-2xl italic leading-snug text-foreground;
+}
+.prose-case blockquote p { @apply text-foreground; }
+
+/* Native <dialog> backdrop for menu + lightbox */
+dialog::backdrop { background: color-mix(in oklab, var(--surface-dark) 70%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
